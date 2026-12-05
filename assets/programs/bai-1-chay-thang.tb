@@ -1,0 +1,61 @@
+{
+  "version": 3,
+  "state": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "event_whenarduinobegin",
+          "id": "b1_begin",
+          "x": 30,
+          "y": 30,
+          "next": {
+            "block": {
+              "type": "thingBotC3_init",
+              "id": "b1_init",
+              "next": {
+                "block": {
+                  "type": "thingBotC3_setMotor",
+                  "id": "b1_m1_fwd",
+                  "fields": { "MOTOR": "1", "DIRECTION": "forward" },
+                  "inputs": { "SPEED": { "shadow": { "type": "math_number", "id": "b1_sp1", "fields": { "NUM": "60" } } } },
+                  "next": {
+                    "block": {
+                      "type": "thingBotC3_setMotor",
+                      "id": "b1_m2_fwd",
+                      "fields": { "MOTOR": "2", "DIRECTION": "forward" },
+                      "inputs": { "SPEED": { "shadow": { "type": "math_number", "id": "b1_sp2", "fields": { "NUM": "60" } } } },
+                      "next": {
+                        "block": {
+                          "type": "control_wait",
+                          "id": "b1_wait",
+                          "inputs": { "DURATION": { "shadow": { "type": "math_number", "id": "b1_t1", "fields": { "NUM": "2" } } } },
+                          "next": {
+                            "block": {
+                              "type": "thingBotC3_setMotor",
+                              "id": "b1_m1_stop",
+                              "fields": { "MOTOR": "1", "DIRECTION": "forward" },
+                              "inputs": { "SPEED": { "shadow": { "type": "math_number", "id": "b1_sp0a", "fields": { "NUM": "0" } } } },
+                              "next": {
+                                "block": {
+                                  "type": "thingBotC3_setMotor",
+                                  "id": "b1_m2_stop",
+                                  "fields": { "MOTOR": "2", "DIRECTION": "forward" },
+                                  "inputs": { "SPEED": { "shadow": { "type": "math_number", "id": "b1_sp0b", "fields": { "NUM": "0" } } } }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

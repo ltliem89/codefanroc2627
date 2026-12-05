@@ -1,0 +1,368 @@
+{
+  "version": 1,
+  "state": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "event_whenarduinobegin",
+          "id": "cb_begin",
+          "x": 30,
+          "y": 30,
+          "next": {
+            "block": {
+              "type": "thingBotC3_init",
+              "id": "cb_init",
+              "next": {
+                "block": {
+                  "type": "procedures_call",
+                  "id": "cb_call_1",
+                  "extraState": "<mutation xmlns=\"http://www.w3.org/1999/xhtml\" proccode=\"tiến %n\" argumentids=\"[&quot;arg_met&quot;]\" warp=\"false\"></mutation>",
+                  "inputs": {
+                    "arg_met": {
+                      "shadow": {
+                        "type": "math_number",
+                        "id": "cb_n1",
+                        "fields": {
+                          "NUM": "0.72"
+                        }
+                      }
+                    }
+                  },
+                  "next": {
+                    "block": {
+                      "type": "procedures_call",
+                      "id": "cb_call_2",
+                      "extraState": "<mutation xmlns=\"http://www.w3.org/1999/xhtml\" proccode=\"rẽ trái %n\" argumentids=\"[&quot;arg_do&quot;]\" warp=\"false\"></mutation>",
+                      "inputs": {
+                        "arg_do": {
+                          "shadow": {
+                            "type": "math_number",
+                            "id": "cb_n2",
+                            "fields": {
+                              "NUM": "90"
+                            }
+                          }
+                        }
+                      },
+                      "next": {
+                        "block": {
+                          "type": "procedures_call",
+                          "id": "cb_call_3",
+                          "extraState": "<mutation xmlns=\"http://www.w3.org/1999/xhtml\" proccode=\"tiến %n\" argumentids=\"[&quot;arg_met&quot;]\" warp=\"false\"></mutation>",
+                          "inputs": {
+                            "arg_met": {
+                              "shadow": {
+                                "type": "math_number",
+                                "id": "cb_n3",
+                                "fields": {
+                                  "NUM": "0.72"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "procedures_definition",
+          "id": "cb_def_tien",
+          "x": 280,
+          "y": 30,
+          "inputs": {
+            "custom_block": {
+              "block": {
+                "type": "procedures_prototype",
+                "id": "cb_proto_tien",
+                "deletable": false,
+                "extraState": "<mutation xmlns=\"http://www.w3.org/1999/xhtml\" proccode=\"tiến %n\" argumentids=\"[&quot;arg_met&quot;]\" argumentnames=\"[&quot;mét&quot;]\" argumentdefaults=\"[&quot;&quot;]\" warp=\"false\"></mutation>",
+                "inputs": {
+                  "arg_met": {
+                    "block": {
+                      "type": "argument_reporter_string_number",
+                      "id": "cb_arg_met",
+                      "deletable": false,
+                      "fields": {
+                        "VALUE": "mét"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "next": {
+            "block": {
+              "type": "thingBotC3_setMotor",
+              "id": "cb_t_m1",
+              "fields": {
+                "MOTOR": "1",
+                "DIRECTION": "forward"
+              },
+              "inputs": {
+                "SPEED": {
+                  "shadow": {
+                    "type": "math_number",
+                    "id": "cb_t_s1",
+                    "fields": {
+                      "NUM": "60"
+                    }
+                  }
+                }
+              },
+              "next": {
+                "block": {
+                  "type": "thingBotC3_setMotor",
+                  "id": "cb_t_m2",
+                  "fields": {
+                    "MOTOR": "2",
+                    "DIRECTION": "forward"
+                  },
+                  "inputs": {
+                    "SPEED": {
+                      "shadow": {
+                        "type": "math_number",
+                        "id": "cb_t_s2",
+                        "fields": {
+                          "NUM": "60"
+                        }
+                      }
+                    }
+                  },
+                  "next": {
+                    "block": {
+                      "type": "control_wait",
+                      "id": "cb_t_w",
+                      "inputs": {
+                        "DURATION": {
+                          "block": {
+                            "type": "operator_divide",
+                            "id": "cb_t_div",
+                            "inputs": {
+                              "NUM1": {
+                                "block": {
+                                  "type": "argument_reporter_string_number",
+                                  "id": "cb_t_rep",
+                                  "fields": {
+                                    "VALUE": "mét"
+                                  }
+                                }
+                              },
+                              "NUM2": {
+                                "shadow": {
+                                  "type": "math_number",
+                                  "id": "cb_t_v",
+                                  "fields": {
+                                    "NUM": "0.55"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "next": {
+                        "block": {
+                          "type": "thingBotC3_setMotor",
+                          "id": "cb_t_m1_0",
+                          "fields": {
+                            "MOTOR": "1",
+                            "DIRECTION": "forward"
+                          },
+                          "inputs": {
+                            "SPEED": {
+                              "shadow": {
+                                "type": "math_number",
+                                "id": "cb_t_s1_0",
+                                "fields": {
+                                  "NUM": "0"
+                                }
+                              }
+                            }
+                          },
+                          "next": {
+                            "block": {
+                              "type": "thingBotC3_setMotor",
+                              "id": "cb_t_m2_0",
+                              "fields": {
+                                "MOTOR": "2",
+                                "DIRECTION": "forward"
+                              },
+                              "inputs": {
+                                "SPEED": {
+                                  "shadow": {
+                                    "type": "math_number",
+                                    "id": "cb_t_s2_0",
+                                    "fields": {
+                                      "NUM": "0"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "procedures_definition",
+          "id": "cb_def_re",
+          "x": 280,
+          "y": 340,
+          "inputs": {
+            "custom_block": {
+              "block": {
+                "type": "procedures_prototype",
+                "id": "cb_proto_re",
+                "deletable": false,
+                "extraState": "<mutation xmlns=\"http://www.w3.org/1999/xhtml\" proccode=\"rẽ trái %n\" argumentids=\"[&quot;arg_do&quot;]\" argumentnames=\"[&quot;độ&quot;]\" argumentdefaults=\"[&quot;&quot;]\" warp=\"false\"></mutation>",
+                "inputs": {
+                  "arg_do": {
+                    "block": {
+                      "type": "argument_reporter_string_number",
+                      "id": "cb_arg_do",
+                      "deletable": false,
+                      "fields": {
+                        "VALUE": "độ"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "next": {
+            "block": {
+              "type": "thingBotC3_setMotor",
+              "id": "cb_r_m1",
+              "fields": {
+                "MOTOR": "1",
+                "DIRECTION": "backward"
+              },
+              "inputs": {
+                "SPEED": {
+                  "shadow": {
+                    "type": "math_number",
+                    "id": "cb_r_s1",
+                    "fields": {
+                      "NUM": "60"
+                    }
+                  }
+                }
+              },
+              "next": {
+                "block": {
+                  "type": "thingBotC3_setMotor",
+                  "id": "cb_r_m2",
+                  "fields": {
+                    "MOTOR": "2",
+                    "DIRECTION": "forward"
+                  },
+                  "inputs": {
+                    "SPEED": {
+                      "shadow": {
+                        "type": "math_number",
+                        "id": "cb_r_s2",
+                        "fields": {
+                          "NUM": "60"
+                        }
+                      }
+                    }
+                  },
+                  "next": {
+                    "block": {
+                      "type": "control_wait",
+                      "id": "cb_r_w",
+                      "inputs": {
+                        "DURATION": {
+                          "block": {
+                            "type": "operator_divide",
+                            "id": "cb_r_div",
+                            "inputs": {
+                              "NUM1": {
+                                "block": {
+                                  "type": "argument_reporter_string_number",
+                                  "id": "cb_r_rep",
+                                  "fields": {
+                                    "VALUE": "độ"
+                                  }
+                                }
+                              },
+                              "NUM2": {
+                                "shadow": {
+                                  "type": "math_number",
+                                  "id": "cb_r_w_val",
+                                  "fields": {
+                                    "NUM": "163.6"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "next": {
+                        "block": {
+                          "type": "thingBotC3_setMotor",
+                          "id": "cb_r_m1_0",
+                          "fields": {
+                            "MOTOR": "1",
+                            "DIRECTION": "forward"
+                          },
+                          "inputs": {
+                            "SPEED": {
+                              "shadow": {
+                                "type": "math_number",
+                                "id": "cb_r_s1_0",
+                                "fields": {
+                                  "NUM": "0"
+                                }
+                              }
+                            }
+                          },
+                          "next": {
+                            "block": {
+                              "type": "thingBotC3_setMotor",
+                              "id": "cb_r_m2_0",
+                              "fields": {
+                                "MOTOR": "2",
+                                "DIRECTION": "forward"
+                              },
+                              "inputs": {
+                                "SPEED": {
+                                  "shadow": {
+                                    "type": "math_number",
+                                    "id": "cb_r_s2_0",
+                                    "fields": {
+                                      "NUM": "0"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

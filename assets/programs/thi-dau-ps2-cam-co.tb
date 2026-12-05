@@ -1,0 +1,1008 @@
+{
+  "version": 3,
+  "state": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "event_whenarduinobegin",
+          "id": "rk7i?%}6(Fvi;GSB4RjZ",
+          "x": 30,
+          "y": 30,
+          "next": {
+            "block": {
+              "type": "thingBotC3_init",
+              "id": "@jaixb9yc(SA9Ug~Rw#5",
+              "next": {
+                "block": {
+                  "type": "thingBotC3_initPS2",
+                  "id": "ioiwzCt21PH7B;c}FyTc",
+                  "next": {
+                    "block": {
+                      "type": "thingBotC3_setServoAngle",
+                      "id": "cMB6Y[IVcoHvNHItYfhX",
+                      "fields": {
+                        "SERVO": "1"
+                      },
+                      "inputs": {
+                        "ANGLE": {
+                          "shadow": {
+                            "type": "math_number",
+                            "id": "=2KxRY/nN`:_1sqR[XQb",
+                            "fields": {
+                              "NUM": "0"
+                            }
+                          }
+                        }
+                      },
+                      "next": {
+                        "block": {
+                          "type": "thingBotC3_setServoAngle",
+                          "id": "u$cShksyTjiZVO`?Lx~B",
+                          "fields": {
+                            "SERVO": "2"
+                          },
+                          "inputs": {
+                            "ANGLE": {
+                              "shadow": {
+                                "type": "math_number",
+                                "id": ",vXYfnwmfnz}^DKaVf0B",
+                                "fields": {
+                                  "NUM": "180"
+                                }
+                              }
+                            }
+                          },
+                          "next": {
+                            "block": {
+                              "type": "thingBotC3_setServoAngle",
+                              "id": "@wXili*xk`+,lhgWh+5R",
+                              "fields": {
+                                "SERVO": "3"
+                              },
+                              "inputs": {
+                                "ANGLE": {
+                                  "shadow": {
+                                    "type": "math_number",
+                                    "id": "cDU_0)t]87A#|]/?ME6.",
+                                    "fields": {
+                                      "NUM": "0"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "event_whenarduinoloop",
+          "id": "(r/bex#Hg|450l:Bw{xh",
+          "x": 30,
+          "y": 430,
+          "next": {
+            "block": {
+              "type": "ps2_readData",
+              "id": "zr)R`nL2ik?eMFZexo7.",
+              "next": {
+                "block": {
+                  "type": "control_if_else",
+                  "id": "nUB`Q#r}=^fb-lny(h16",
+                  "inputs": {
+                    "CONDITION": {
+                      "block": {
+                        "type": "operator_lt",
+                        "id": "32Jh#f8Q_7T2@u5uInGr",
+                        "inputs": {
+                          "OPERAND1": {
+                            "shadow": {
+                              "type": "text",
+                              "id": "jGnySm!;+l#)60YlYigX",
+                              "fields": {
+                                "TEXT": ""
+                              }
+                            },
+                            "block": {
+                              "type": "ps2_GetJoystick",
+                              "id": "8215ZgZc*6}M.|/[clGP",
+                              "fields": {
+                                "JOYSTICK": "PSS_LY"
+                              }
+                            }
+                          },
+                          "OPERAND2": {
+                            "shadow": {
+                              "type": "text",
+                              "id": "w(Of$J=M*E!aOcL#h13f",
+                              "fields": {
+                                "TEXT": "120"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "SUBSTACK": {
+                      "block": {
+                        "type": "thingBotC3_setMotor",
+                        "id": "[Apx*{V4!9xE%_=O)ha/",
+                        "fields": {
+                          "MOTOR": "1",
+                          "DIRECTION": "forward"
+                        },
+                        "inputs": {
+                          "SPEED": {
+                            "shadow": {
+                              "type": "math_number",
+                              "id": "8J3^nwz{NM5QyFm@[2o4",
+                              "fields": {
+                                "NUM": "0"
+                              }
+                            },
+                            "block": {
+                              "type": "operator_divide",
+                              "id": "o81:e7U4;]z;@o1:yQX_",
+                              "inputs": {
+                                "NUM1": {
+                                  "shadow": {
+                                    "type": "math_number",
+                                    "id": "^o*]be=kcO+$y%D9x+fL",
+                                    "fields": {
+                                      "NUM": "0"
+                                    }
+                                  },
+                                  "block": {
+                                    "type": "operator_multiply",
+                                    "id": "ru.${77ZvQ+*Bm;TFTsA",
+                                    "inputs": {
+                                      "NUM1": {
+                                        "shadow": {
+                                          "type": "math_number",
+                                          "id": "A/s2D_qWqQeXe#tOh_Cv",
+                                          "fields": {
+                                            "NUM": "0"
+                                          }
+                                        },
+                                        "block": {
+                                          "type": "operator_subtract",
+                                          "id": "|gTIYfGCGF9,WNK{Ydh6",
+                                          "inputs": {
+                                            "NUM1": {
+                                              "shadow": {
+                                                "type": "math_number",
+                                                "id": "pB,x4sABfcg,QF{EOgG|",
+                                                "fields": {
+                                                  "NUM": "128"
+                                                }
+                                              }
+                                            },
+                                            "NUM2": {
+                                              "shadow": {
+                                                "type": "math_number",
+                                                "id": "_h#KH|29mVw=4g7nq_Mh",
+                                                "fields": {
+                                                  "NUM": "0"
+                                                }
+                                              },
+                                              "block": {
+                                                "type": "ps2_GetJoystick",
+                                                "id": "qO2gMy-K(|)r:#n*}Os|",
+                                                "fields": {
+                                                  "JOYSTICK": "PSS_LY"
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "NUM2": {
+                                        "shadow": {
+                                          "type": "math_number",
+                                          "id": "|=4R,m-zFUoU=m[s+zb}",
+                                          "fields": {
+                                            "NUM": "100"
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                },
+                                "NUM2": {
+                                  "shadow": {
+                                    "type": "math_number",
+                                    "id": "R:86fYggn/ghpvF22G*[",
+                                    "fields": {
+                                      "NUM": "128"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "SUBSTACK2": {
+                      "block": {
+                        "type": "control_if_else",
+                        "id": "A=+_[o0QYGD@i9X0yzRW",
+                        "inputs": {
+                          "CONDITION": {
+                            "block": {
+                              "type": "operator_gt",
+                              "id": "W$c5IbGAfZME[G+GNaHO",
+                              "inputs": {
+                                "OPERAND1": {
+                                  "shadow": {
+                                    "type": "text",
+                                    "id": "A8$x:`},1}asjuw,h{Eu",
+                                    "fields": {
+                                      "TEXT": ""
+                                    }
+                                  },
+                                  "block": {
+                                    "type": "ps2_GetJoystick",
+                                    "id": "58xBBR8YuWI+#a:h3b%W",
+                                    "fields": {
+                                      "JOYSTICK": "PSS_LY"
+                                    }
+                                  }
+                                },
+                                "OPERAND2": {
+                                  "shadow": {
+                                    "type": "text",
+                                    "id": "+P[wy8KqEO-hafJhk^]^",
+                                    "fields": {
+                                      "TEXT": "136"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "SUBSTACK": {
+                            "block": {
+                              "type": "thingBotC3_setMotor",
+                              "id": ",D}LAlc86DIh1{-yu42y",
+                              "fields": {
+                                "MOTOR": "1",
+                                "DIRECTION": "backward"
+                              },
+                              "inputs": {
+                                "SPEED": {
+                                  "shadow": {
+                                    "type": "math_number",
+                                    "id": "ym,/b/U,5L0zX$Q:?MJ4",
+                                    "fields": {
+                                      "NUM": "0"
+                                    }
+                                  },
+                                  "block": {
+                                    "type": "operator_divide",
+                                    "id": "/eTFw2Z09NhZ_}zZGBI9",
+                                    "inputs": {
+                                      "NUM1": {
+                                        "shadow": {
+                                          "type": "math_number",
+                                          "id": "Q/vT`+E8_heK!+`~zlgi",
+                                          "fields": {
+                                            "NUM": "0"
+                                          }
+                                        },
+                                        "block": {
+                                          "type": "operator_multiply",
+                                          "id": "Kv9$Xj;T4Huh~r,xIO5S",
+                                          "inputs": {
+                                            "NUM1": {
+                                              "shadow": {
+                                                "type": "math_number",
+                                                "id": "P}nqcG44-]7`ghKJgtY6",
+                                                "fields": {
+                                                  "NUM": "0"
+                                                }
+                                              },
+                                              "block": {
+                                                "type": "operator_subtract",
+                                                "id": "HRUu.H3r}Tj70^)U-%z(",
+                                                "inputs": {
+                                                  "NUM1": {
+                                                    "shadow": {
+                                                      "type": "math_number",
+                                                      "id": "b%?XKvw]{7`^jub~{00%",
+                                                      "fields": {
+                                                        "NUM": "0"
+                                                      }
+                                                    },
+                                                    "block": {
+                                                      "type": "ps2_GetJoystick",
+                                                      "id": "9znr{/PZ9,=XTv{oBNyB",
+                                                      "fields": {
+                                                        "JOYSTICK": "PSS_LY"
+                                                      }
+                                                    }
+                                                  },
+                                                  "NUM2": {
+                                                    "shadow": {
+                                                      "type": "math_number",
+                                                      "id": ")~Up*1jcB=@5ypEr/2q6",
+                                                      "fields": {
+                                                        "NUM": "128"
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            },
+                                            "NUM2": {
+                                              "shadow": {
+                                                "type": "math_number",
+                                                "id": "~0*jGSn=EzfjuRgZ(n]*",
+                                                "fields": {
+                                                  "NUM": "100"
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "NUM2": {
+                                        "shadow": {
+                                          "type": "math_number",
+                                          "id": "9W+z77c.2-sac;qR|$?[",
+                                          "fields": {
+                                            "NUM": "128"
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "SUBSTACK2": {
+                            "block": {
+                              "type": "thingBotC3_setMotor",
+                              "id": "lBARw}Tw_TVa.-EdOPgi",
+                              "fields": {
+                                "MOTOR": "1",
+                                "DIRECTION": "forward"
+                              },
+                              "inputs": {
+                                "SPEED": {
+                                  "shadow": {
+                                    "type": "math_number",
+                                    "id": "?uGQOxlP5ZL{dU$~mPJw",
+                                    "fields": {
+                                      "NUM": "0"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "next": {
+                    "block": {
+                      "type": "control_if_else",
+                      "id": "F,(IbplmwR:+S7Q5RgN[",
+                      "inputs": {
+                        "CONDITION": {
+                          "block": {
+                            "type": "operator_lt",
+                            "id": "*+W.s-cDZ4VF]C#(ga2e",
+                            "inputs": {
+                              "OPERAND1": {
+                                "shadow": {
+                                  "type": "text",
+                                  "id": "h)Ei+(,qWT%KJjb[Q[(g",
+                                  "fields": {
+                                    "TEXT": ""
+                                  }
+                                },
+                                "block": {
+                                  "type": "ps2_GetJoystick",
+                                  "id": "q#n^1S.Dl|M@aF|yv/h~",
+                                  "fields": {
+                                    "JOYSTICK": "PSS_RY"
+                                  }
+                                }
+                              },
+                              "OPERAND2": {
+                                "shadow": {
+                                  "type": "text",
+                                  "id": "VEfiB``#5Q{#OIDlFHE0",
+                                  "fields": {
+                                    "TEXT": "120"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "SUBSTACK": {
+                          "block": {
+                            "type": "thingBotC3_setMotor",
+                            "id": "BO][~Ox7WyefhNByY9X}",
+                            "fields": {
+                              "MOTOR": "2",
+                              "DIRECTION": "forward"
+                            },
+                            "inputs": {
+                              "SPEED": {
+                                "shadow": {
+                                  "type": "math_number",
+                                  "id": "XT-.H5i{xvXT_i[Pp24,",
+                                  "fields": {
+                                    "NUM": "0"
+                                  }
+                                },
+                                "block": {
+                                  "type": "operator_divide",
+                                  "id": "f2GB@DF{)?BgxxXTuDI#",
+                                  "inputs": {
+                                    "NUM1": {
+                                      "shadow": {
+                                        "type": "math_number",
+                                        "id": "jITK3]WyUz5jw8!r_S?d",
+                                        "fields": {
+                                          "NUM": "0"
+                                        }
+                                      },
+                                      "block": {
+                                        "type": "operator_multiply",
+                                        "id": "BG1)`WXgWNh~p{nfhwn,",
+                                        "inputs": {
+                                          "NUM1": {
+                                            "shadow": {
+                                              "type": "math_number",
+                                              "id": ";[2HYtczlbVZ9@_,spvj",
+                                              "fields": {
+                                                "NUM": "0"
+                                              }
+                                            },
+                                            "block": {
+                                              "type": "operator_subtract",
+                                              "id": "+Jf]sU0!W^CfZ/TCvi*V",
+                                              "inputs": {
+                                                "NUM1": {
+                                                  "shadow": {
+                                                    "type": "math_number",
+                                                    "id": "eCZg6@LhuR[g8]dOA`Qr",
+                                                    "fields": {
+                                                      "NUM": "128"
+                                                    }
+                                                  }
+                                                },
+                                                "NUM2": {
+                                                  "shadow": {
+                                                    "type": "math_number",
+                                                    "id": "_Oay;dyY|AUnnQ/}n}p*",
+                                                    "fields": {
+                                                      "NUM": "0"
+                                                    }
+                                                  },
+                                                  "block": {
+                                                    "type": "ps2_GetJoystick",
+                                                    "id": "FTNu]UY(WwU[V6b7ci}P",
+                                                    "fields": {
+                                                      "JOYSTICK": "PSS_RY"
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          },
+                                          "NUM2": {
+                                            "shadow": {
+                                              "type": "math_number",
+                                              "id": "f9P*Qb[j{+4l-QpFv$`3",
+                                              "fields": {
+                                                "NUM": "100"
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "NUM2": {
+                                      "shadow": {
+                                        "type": "math_number",
+                                        "id": "fMjfd1qD3DN~yX8Ze8n-",
+                                        "fields": {
+                                          "NUM": "128"
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "SUBSTACK2": {
+                          "block": {
+                            "type": "control_if_else",
+                            "id": "wM5Mb1oOyWDd;x641:6x",
+                            "inputs": {
+                              "CONDITION": {
+                                "block": {
+                                  "type": "operator_gt",
+                                  "id": "!~D(]u.P1p~v_4t_Tf+t",
+                                  "inputs": {
+                                    "OPERAND1": {
+                                      "shadow": {
+                                        "type": "text",
+                                        "id": "`])8^X;_YPj33u;Y#m;-",
+                                        "fields": {
+                                          "TEXT": ""
+                                        }
+                                      },
+                                      "block": {
+                                        "type": "ps2_GetJoystick",
+                                        "id": "aY7Ocs!kTZHkaw`t~;7D",
+                                        "fields": {
+                                          "JOYSTICK": "PSS_RY"
+                                        }
+                                      }
+                                    },
+                                    "OPERAND2": {
+                                      "shadow": {
+                                        "type": "text",
+                                        "id": "giD5g(B]c7{720kUn7xE",
+                                        "fields": {
+                                          "TEXT": "136"
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              "SUBSTACK": {
+                                "block": {
+                                  "type": "thingBotC3_setMotor",
+                                  "id": ".fi|sxs_?La3)arxvnkM",
+                                  "fields": {
+                                    "MOTOR": "2",
+                                    "DIRECTION": "backward"
+                                  },
+                                  "inputs": {
+                                    "SPEED": {
+                                      "shadow": {
+                                        "type": "math_number",
+                                        "id": "Ja0*@2gfNtW4Yez2qk$J",
+                                        "fields": {
+                                          "NUM": "0"
+                                        }
+                                      },
+                                      "block": {
+                                        "type": "operator_divide",
+                                        "id": "sBfzGW+CSC[mcmO+xQ(J",
+                                        "inputs": {
+                                          "NUM1": {
+                                            "shadow": {
+                                              "type": "math_number",
+                                              "id": "W(LHuV:;p0uQ0;$$`mDj",
+                                              "fields": {
+                                                "NUM": "0"
+                                              }
+                                            },
+                                            "block": {
+                                              "type": "operator_multiply",
+                                              "id": "L^sHr;GEl8Xv6M%Dv7@|",
+                                              "inputs": {
+                                                "NUM1": {
+                                                  "shadow": {
+                                                    "type": "math_number",
+                                                    "id": "Z7g/Q]~a(Xx8?yKM:+vE",
+                                                    "fields": {
+                                                      "NUM": "0"
+                                                    }
+                                                  },
+                                                  "block": {
+                                                    "type": "operator_subtract",
+                                                    "id": "lY1cFZ(mS!|p:M_cl1Ms",
+                                                    "inputs": {
+                                                      "NUM1": {
+                                                        "shadow": {
+                                                          "type": "math_number",
+                                                          "id": "}Q=$Uwp*JoWm1)_)ZASb",
+                                                          "fields": {
+                                                            "NUM": "0"
+                                                          }
+                                                        },
+                                                        "block": {
+                                                          "type": "ps2_GetJoystick",
+                                                          "id": "(d9nY1?T1-dK6vwnaCpK",
+                                                          "fields": {
+                                                            "JOYSTICK": "PSS_RY"
+                                                          }
+                                                        }
+                                                      },
+                                                      "NUM2": {
+                                                        "shadow": {
+                                                          "type": "math_number",
+                                                          "id": "0ctO*#:8]AjVoB)SS@+0",
+                                                          "fields": {
+                                                            "NUM": "128"
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                },
+                                                "NUM2": {
+                                                  "shadow": {
+                                                    "type": "math_number",
+                                                    "id": "UhYY}(Mpkh4Q}W_8x-GM",
+                                                    "fields": {
+                                                      "NUM": "100"
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          },
+                                          "NUM2": {
+                                            "shadow": {
+                                              "type": "math_number",
+                                              "id": ".=1mVOylAjlTnGi#0d9[",
+                                              "fields": {
+                                                "NUM": "128"
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              "SUBSTACK2": {
+                                "block": {
+                                  "type": "thingBotC3_setMotor",
+                                  "id": "qBrS5C)!g*9K]~Yd5/z*",
+                                  "fields": {
+                                    "MOTOR": "2",
+                                    "DIRECTION": "forward"
+                                  },
+                                  "inputs": {
+                                    "SPEED": {
+                                      "shadow": {
+                                        "type": "math_number",
+                                        "id": "$er.1hDxLH/cB[+]PJTH",
+                                        "fields": {
+                                          "NUM": "0"
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "next": {
+                        "block": {
+                          "type": "control_if_else",
+                          "id": "tQr{HkRZcq.SMkRlWZ7p",
+                          "inputs": {
+                            "CONDITION": {
+                              "block": {
+                                "type": "ps2_getButton",
+                                "id": "MR(_dIJ|c]T4F}a-y:;C",
+                                "fields": {
+                                  "BUTTON": "PSB_TRIANGLE"
+                                }
+                              }
+                            },
+                            "SUBSTACK": {
+                              "block": {
+                                "type": "thingBotC3_setMotor",
+                                "id": "iD3:aInW~9K,JSX+KRD#",
+                                "fields": {
+                                  "MOTOR": "4",
+                                  "DIRECTION": "forward"
+                                },
+                                "inputs": {
+                                  "SPEED": {
+                                    "shadow": {
+                                      "type": "math_number",
+                                      "id": "O%JZ:c8AZx7IVlBZ$V*#",
+                                      "fields": {
+                                        "NUM": "100"
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            "SUBSTACK2": {
+                              "block": {
+                                "type": "control_if_else",
+                                "id": "If*.[Zboni%f?.e_GkQm",
+                                "inputs": {
+                                  "CONDITION": {
+                                    "block": {
+                                      "type": "ps2_getButton",
+                                      "id": "rm#2kC.?)*z=*yAbpQe1",
+                                      "fields": {
+                                        "BUTTON": "PSB_CROSS"
+                                      }
+                                    }
+                                  },
+                                  "SUBSTACK": {
+                                    "block": {
+                                      "type": "thingBotC3_setMotor",
+                                      "id": "F|}R.Ny#JR;,LW~?.tk%",
+                                      "fields": {
+                                        "MOTOR": "4",
+                                        "DIRECTION": "backward"
+                                      },
+                                      "inputs": {
+                                        "SPEED": {
+                                          "shadow": {
+                                            "type": "math_number",
+                                            "id": "tVef|_e$z3z|^YsMYK$}",
+                                            "fields": {
+                                              "NUM": "100"
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "SUBSTACK2": {
+                                    "block": {
+                                      "type": "thingBotC3_setMotor",
+                                      "id": "f==!Ym.V~K4f*d(*q/d@",
+                                      "fields": {
+                                        "MOTOR": "4",
+                                        "DIRECTION": "forward"
+                                      },
+                                      "inputs": {
+                                        "SPEED": {
+                                          "shadow": {
+                                            "type": "math_number",
+                                            "id": "qX4HFKOf^wf,ezoWK[16",
+                                            "fields": {
+                                              "NUM": "0"
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "next": {
+                            "block": {
+                              "type": "control_if",
+                              "id": "e4PP9lz#WmX1#H.9*tSh",
+                              "inputs": {
+                                "CONDITION": {
+                                  "block": {
+                                    "type": "ps2_getButton",
+                                    "id": "^SZk#1~J4(1MeIHR{{GM",
+                                    "fields": {
+                                      "BUTTON": "PSB_L1"
+                                    }
+                                  }
+                                },
+                                "SUBSTACK": {
+                                  "block": {
+                                    "type": "thingBotC3_setServoAngle",
+                                    "id": "};ur|Q[SE7aQKB{o2Ewx",
+                                    "fields": {
+                                      "SERVO": "1"
+                                    },
+                                    "inputs": {
+                                      "ANGLE": {
+                                        "shadow": {
+                                          "type": "math_number",
+                                          "id": "a^V@k@},6N~v3TboshGC",
+                                          "fields": {
+                                            "NUM": "180"
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "control_if",
+                                  "id": "jz4(80lMeipGd:n]0s2?",
+                                  "inputs": {
+                                    "CONDITION": {
+                                      "block": {
+                                        "type": "ps2_getButton",
+                                        "id": ",=pc9jKxlm3ph?vwO~}4",
+                                        "fields": {
+                                          "BUTTON": "PSB_L2"
+                                        }
+                                      }
+                                    },
+                                    "SUBSTACK": {
+                                      "block": {
+                                        "type": "thingBotC3_setServoAngle",
+                                        "id": "`4aGpEq;3Ky{-o%Jebw(",
+                                        "fields": {
+                                          "SERVO": "1"
+                                        },
+                                        "inputs": {
+                                          "ANGLE": {
+                                            "shadow": {
+                                              "type": "math_number",
+                                              "id": "xmX9|D`IX$}0VF?;0y5M",
+                                              "fields": {
+                                                "NUM": "0"
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "next": {
+                                    "block": {
+                                      "type": "control_if_else",
+                                      "id": "Gz}a$Mz]1aA(Z-%E0(F8",
+                                      "inputs": {
+                                        "CONDITION": {
+                                          "block": {
+                                            "type": "ps2_getButton",
+                                            "id": "isqB{X[_)jA^j0J3-J+w",
+                                            "fields": {
+                                              "BUTTON": "PSB_SQUARE"
+                                            }
+                                          }
+                                        },
+                                        "SUBSTACK": {
+                                          "block": {
+                                            "type": "thingBotC3_setServoAngle",
+                                            "id": ":SUHKIhQ8oq~u[iPj78Z",
+                                            "fields": {
+                                              "SERVO": "2"
+                                            },
+                                            "inputs": {
+                                              "ANGLE": {
+                                                "shadow": {
+                                                  "type": "math_number",
+                                                  "id": "4MCINl$L+r--)btVsZ~P",
+                                                  "fields": {
+                                                    "NUM": "0"
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "SUBSTACK2": {
+                                          "block": {
+                                            "type": "thingBotC3_setServoAngle",
+                                            "id": "Pp,w=hUVeHo3ZRMU$8#p",
+                                            "fields": {
+                                              "SERVO": "2"
+                                            },
+                                            "inputs": {
+                                              "ANGLE": {
+                                                "shadow": {
+                                                  "type": "math_number",
+                                                  "id": "Qb(pFdsU4Pzb8(D4-@ED",
+                                                  "fields": {
+                                                    "NUM": "180"
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "next": {
+                                        "block": {
+                                          "type": "control_if_else",
+                                          "id": "NVX3tTj.XevW9h%=KPD8",
+                                          "inputs": {
+                                            "CONDITION": {
+                                              "block": {
+                                                "type": "ps2_getButton",
+                                                "id": "OJYUyyM},L=b)`9ED/,0",
+                                                "fields": {
+                                                  "BUTTON": "PSB_CIRCLE"
+                                                }
+                                              }
+                                            },
+                                            "SUBSTACK": {
+                                              "block": {
+                                                "type": "thingBotC3_setServoAngle",
+                                                "id": "VR~@,VLq(1k/Nr=UCY(l",
+                                                "fields": {
+                                                  "SERVO": "3"
+                                                },
+                                                "inputs": {
+                                                  "ANGLE": {
+                                                    "shadow": {
+                                                      "type": "math_number",
+                                                      "id": "d$c7D1hMcd8g=xW8IBc(",
+                                                      "fields": {
+                                                        "NUM": "180"
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            },
+                                            "SUBSTACK2": {
+                                              "block": {
+                                                "type": "thingBotC3_setServoAngle",
+                                                "id": "(vXvk$SOE+wCZn8IQdPq",
+                                                "fields": {
+                                                  "SERVO": "3"
+                                                },
+                                                "inputs": {
+                                                  "ANGLE": {
+                                                    "shadow": {
+                                                      "type": "math_number",
+                                                      "id": "UU_SAwjr.]-/U(F]/5_Y",
+                                                      "fields": {
+                                                        "NUM": "0"
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          },
+                                          "next": {
+                                            "block": {
+                                              "type": "control_wait",
+                                              "id": "lWcVWRlNvs7G@e.2DH/S",
+                                              "inputs": {
+                                                "DURATION": {
+                                                  "shadow": {
+                                                    "type": "math_positive_number",
+                                                    "id": "!{3DNq)-,tD`}:=Hc`-+",
+                                                    "fields": {
+                                                      "NUM": "0.02"
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

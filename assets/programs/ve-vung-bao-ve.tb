@@ -1,0 +1,84 @@
+{
+  "version": 3,
+  "state": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "event_whenarduinobegin",
+          "id": "park_begin",
+          "x": 30,
+          "y": 30,
+          "next": {
+            "block": {
+              "type": "thingBotC3_init",
+              "id": "park_init",
+              "next": {
+                "block": {
+                  "type": "thingBotC3_setMotor",
+                  "id": "park_m1_turn",
+                  "fields": { "MOTOR": "1", "DIRECTION": "backward" },
+                  "inputs": { "SPEED": { "shadow": { "type": "math_number", "id": "park_sp1", "fields": { "NUM": "60" } } } },
+                  "next": {
+                    "block": {
+                      "type": "thingBotC3_setMotor",
+                      "id": "park_m2_turn",
+                      "fields": { "MOTOR": "2", "DIRECTION": "forward" },
+                      "inputs": { "SPEED": { "shadow": { "type": "math_number", "id": "park_sp2", "fields": { "NUM": "60" } } } },
+                      "next": {
+                        "block": {
+                          "type": "control_wait",
+                          "id": "park_w1",
+                          "inputs": { "DURATION": { "shadow": { "type": "math_number", "id": "park_t1", "fields": { "NUM": "0.55" } } } },
+                          "next": {
+                            "block": {
+                              "type": "thingBotC3_setMotor",
+                              "id": "park_m1_fwd",
+                              "fields": { "MOTOR": "1", "DIRECTION": "forward" },
+                              "inputs": { "SPEED": { "shadow": { "type": "math_number", "id": "park_sp3", "fields": { "NUM": "70" } } } },
+                              "next": {
+                                "block": {
+                                  "type": "thingBotC3_setMotor",
+                                  "id": "park_m2_fwd",
+                                  "fields": { "MOTOR": "2", "DIRECTION": "forward" },
+                                  "inputs": { "SPEED": { "shadow": { "type": "math_number", "id": "park_sp4", "fields": { "NUM": "70" } } } },
+                                  "next": {
+                                    "block": {
+                                      "type": "control_wait",
+                                      "id": "park_w2",
+                                      "inputs": { "DURATION": { "shadow": { "type": "math_number", "id": "park_t2", "fields": { "NUM": "1.6" } } } },
+                                      "next": {
+                                        "block": {
+                                          "type": "thingBotC3_setMotor",
+                                          "id": "park_m1_stop",
+                                          "fields": { "MOTOR": "1", "DIRECTION": "forward" },
+                                          "inputs": { "SPEED": { "shadow": { "type": "math_number", "id": "park_sp0a", "fields": { "NUM": "0" } } } },
+                                          "next": {
+                                            "block": {
+                                              "type": "thingBotC3_setMotor",
+                                              "id": "park_m2_stop",
+                                              "fields": { "MOTOR": "2", "DIRECTION": "forward" },
+                                              "inputs": { "SPEED": { "shadow": { "type": "math_number", "id": "park_sp0b", "fields": { "NUM": "0" } } } }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,481 @@
+{
+  "version": 3,
+  "state": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "event_whenarduinobegin",
+          "id": "in_begin",
+          "x": 30,
+          "y": 30,
+          "next": {
+            "block": {
+              "type": "thingBotC3_init",
+              "id": "in_init",
+              "next": {
+                "block": {
+                  "type": "thingBotC3_setServoAngle",
+                  "id": "in_s1",
+                  "fields": {
+                    "SERVO": "1"
+                  },
+                  "inputs": {
+                    "ANGLE": {
+                      "shadow": {
+                        "type": "math_number",
+                        "id": "in_s1_a",
+                        "fields": {
+                          "NUM": "0"
+                        }
+                      }
+                    }
+                  },
+                  "next": {
+                    "block": {
+                      "type": "thingBotC3_setServoAngle",
+                      "id": "in_s3_0",
+                      "fields": {
+                        "SERVO": "3"
+                      },
+                      "inputs": {
+                        "ANGLE": {
+                          "shadow": {
+                            "type": "math_number",
+                            "id": "in_s3_0_a",
+                            "fields": {
+                              "NUM": "0"
+                            }
+                          }
+                        }
+                      },
+                      "next": {
+                        "block": {
+                          "type": "thingBotC3_setMotor",
+                          "id": "in_m3_on",
+                          "fields": {
+                            "MOTOR": "3",
+                            "DIRECTION": "forward"
+                          },
+                          "inputs": {
+                            "SPEED": {
+                              "shadow": {
+                                "type": "math_number",
+                                "id": "in_m3_on_s",
+                                "fields": {
+                                  "NUM": "100"
+                                }
+                              }
+                            }
+                          },
+                          "next": {
+                            "block": {
+                              "type": "thingBotC3_setMotor",
+                              "id": "in_m1_f1",
+                              "fields": {
+                                "MOTOR": "1",
+                                "DIRECTION": "forward"
+                              },
+                              "inputs": {
+                                "SPEED": {
+                                  "shadow": {
+                                    "type": "math_number",
+                                    "id": "in_m1_f1_s",
+                                    "fields": {
+                                      "NUM": "60"
+                                    }
+                                  }
+                                }
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "thingBotC3_setMotor",
+                                  "id": "in_m2_f1",
+                                  "fields": {
+                                    "MOTOR": "2",
+                                    "DIRECTION": "forward"
+                                  },
+                                  "inputs": {
+                                    "SPEED": {
+                                      "shadow": {
+                                        "type": "math_number",
+                                        "id": "in_m2_f1_s",
+                                        "fields": {
+                                          "NUM": "60"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "next": {
+                                    "block": {
+                                      "type": "control_wait",
+                                      "id": "in_w1",
+                                      "inputs": {
+                                        "DURATION": {
+                                          "shadow": {
+                                            "type": "math_number",
+                                            "id": "in_w1_d",
+                                            "fields": {
+                                              "NUM": "1.5"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "next": {
+                                        "block": {
+                                          "type": "thingBotC3_setMotor",
+                                          "id": "in_m1_0a",
+                                          "fields": {
+                                            "MOTOR": "1",
+                                            "DIRECTION": "forward"
+                                          },
+                                          "inputs": {
+                                            "SPEED": {
+                                              "shadow": {
+                                                "type": "math_number",
+                                                "id": "in_m1_0a_s",
+                                                "fields": {
+                                                  "NUM": "0"
+                                                }
+                                              }
+                                            }
+                                          },
+                                          "next": {
+                                            "block": {
+                                              "type": "thingBotC3_setMotor",
+                                              "id": "in_m2_0a",
+                                              "fields": {
+                                                "MOTOR": "2",
+                                                "DIRECTION": "forward"
+                                              },
+                                              "inputs": {
+                                                "SPEED": {
+                                                  "shadow": {
+                                                    "type": "math_number",
+                                                    "id": "in_m2_0a_s",
+                                                    "fields": {
+                                                      "NUM": "0"
+                                                    }
+                                                  }
+                                                }
+                                              },
+                                              "next": {
+                                                "block": {
+                                                  "type": "thingBotC3_setMotor",
+                                                  "id": "in_m3_0",
+                                                  "fields": {
+                                                    "MOTOR": "3",
+                                                    "DIRECTION": "forward"
+                                                  },
+                                                  "inputs": {
+                                                    "SPEED": {
+                                                      "shadow": {
+                                                        "type": "math_number",
+                                                        "id": "in_m3_0_s",
+                                                        "fields": {
+                                                          "NUM": "0"
+                                                        }
+                                                      }
+                                                    }
+                                                  },
+                                                  "next": {
+                                                    "block": {
+                                                      "type": "thingBotC3_setMotor",
+                                                      "id": "in_m1_b",
+                                                      "fields": {
+                                                        "MOTOR": "1",
+                                                        "DIRECTION": "backward"
+                                                      },
+                                                      "inputs": {
+                                                        "SPEED": {
+                                                          "shadow": {
+                                                            "type": "math_number",
+                                                            "id": "in_m1_b_s",
+                                                            "fields": {
+                                                              "NUM": "60"
+                                                            }
+                                                          }
+                                                        }
+                                                      },
+                                                      "next": {
+                                                        "block": {
+                                                          "type": "thingBotC3_setMotor",
+                                                          "id": "in_m2_f2",
+                                                          "fields": {
+                                                            "MOTOR": "2",
+                                                            "DIRECTION": "forward"
+                                                          },
+                                                          "inputs": {
+                                                            "SPEED": {
+                                                              "shadow": {
+                                                                "type": "math_number",
+                                                                "id": "in_m2_f2_s",
+                                                                "fields": {
+                                                                  "NUM": "60"
+                                                                }
+                                                              }
+                                                            }
+                                                          },
+                                                          "next": {
+                                                            "block": {
+                                                              "type": "control_wait",
+                                                              "id": "in_w2",
+                                                              "inputs": {
+                                                                "DURATION": {
+                                                                  "shadow": {
+                                                                    "type": "math_number",
+                                                                    "id": "in_w2_d",
+                                                                    "fields": {
+                                                                      "NUM": "0.55"
+                                                                    }
+                                                                  }
+                                                                }
+                                                              },
+                                                              "next": {
+                                                                "block": {
+                                                                  "type": "thingBotC3_setMotor",
+                                                                  "id": "in_m1_0b",
+                                                                  "fields": {
+                                                                    "MOTOR": "1",
+                                                                    "DIRECTION": "forward"
+                                                                  },
+                                                                  "inputs": {
+                                                                    "SPEED": {
+                                                                      "shadow": {
+                                                                        "type": "math_number",
+                                                                        "id": "in_m1_0b_s",
+                                                                        "fields": {
+                                                                          "NUM": "0"
+                                                                        }
+                                                                      }
+                                                                    }
+                                                                  },
+                                                                  "next": {
+                                                                    "block": {
+                                                                      "type": "thingBotC3_setMotor",
+                                                                      "id": "in_m2_0b",
+                                                                      "fields": {
+                                                                        "MOTOR": "2",
+                                                                        "DIRECTION": "forward"
+                                                                      },
+                                                                      "inputs": {
+                                                                        "SPEED": {
+                                                                          "shadow": {
+                                                                            "type": "math_number",
+                                                                            "id": "in_m2_0b_s",
+                                                                            "fields": {
+                                                                              "NUM": "0"
+                                                                            }
+                                                                          }
+                                                                        }
+                                                                      },
+                                                                      "next": {
+                                                                        "block": {
+                                                                          "type": "control_wait",
+                                                                          "id": "in_w3",
+                                                                          "inputs": {
+                                                                            "DURATION": {
+                                                                              "shadow": {
+                                                                                "type": "math_number",
+                                                                                "id": "in_w3_d",
+                                                                                "fields": {
+                                                                                  "NUM": "0.2"
+                                                                                }
+                                                                              }
+                                                                            }
+                                                                          },
+                                                                          "next": {
+                                                                            "block": {
+                                                                              "type": "thingBotC3_setMotor",
+                                                                              "id": "in_m1_f3",
+                                                                              "fields": {
+                                                                                "MOTOR": "1",
+                                                                                "DIRECTION": "forward"
+                                                                              },
+                                                                              "inputs": {
+                                                                                "SPEED": {
+                                                                                  "shadow": {
+                                                                                    "type": "math_number",
+                                                                                    "id": "in_m1_f3_s",
+                                                                                    "fields": {
+                                                                                      "NUM": "60"
+                                                                                    }
+                                                                                  }
+                                                                                }
+                                                                              },
+                                                                              "next": {
+                                                                                "block": {
+                                                                                  "type": "thingBotC3_setMotor",
+                                                                                  "id": "in_m2_f3",
+                                                                                  "fields": {
+                                                                                    "MOTOR": "2",
+                                                                                    "DIRECTION": "forward"
+                                                                                  },
+                                                                                  "inputs": {
+                                                                                    "SPEED": {
+                                                                                      "shadow": {
+                                                                                        "type": "math_number",
+                                                                                        "id": "in_m2_f3_s",
+                                                                                        "fields": {
+                                                                                          "NUM": "60"
+                                                                                        }
+                                                                                      }
+                                                                                    }
+                                                                                  },
+                                                                                  "next": {
+                                                                                    "block": {
+                                                                                      "type": "control_wait",
+                                                                                      "id": "in_w4",
+                                                                                      "inputs": {
+                                                                                        "DURATION": {
+                                                                                          "shadow": {
+                                                                                            "type": "math_number",
+                                                                                            "id": "in_w4_d",
+                                                                                            "fields": {
+                                                                                              "NUM": "1.0"
+                                                                                            }
+                                                                                          }
+                                                                                        }
+                                                                                      },
+                                                                                      "next": {
+                                                                                        "block": {
+                                                                                          "type": "thingBotC3_setMotor",
+                                                                                          "id": "in_m1_0c",
+                                                                                          "fields": {
+                                                                                            "MOTOR": "1",
+                                                                                            "DIRECTION": "forward"
+                                                                                          },
+                                                                                          "inputs": {
+                                                                                            "SPEED": {
+                                                                                              "shadow": {
+                                                                                                "type": "math_number",
+                                                                                                "id": "in_m1_0c_s",
+                                                                                                "fields": {
+                                                                                                  "NUM": "0"
+                                                                                                }
+                                                                                              }
+                                                                                            }
+                                                                                          },
+                                                                                          "next": {
+                                                                                            "block": {
+                                                                                              "type": "thingBotC3_setMotor",
+                                                                                              "id": "in_m2_0c",
+                                                                                              "fields": {
+                                                                                                "MOTOR": "2",
+                                                                                                "DIRECTION": "forward"
+                                                                                              },
+                                                                                              "inputs": {
+                                                                                                "SPEED": {
+                                                                                                  "shadow": {
+                                                                                                    "type": "math_number",
+                                                                                                    "id": "in_m2_0c_s",
+                                                                                                    "fields": {
+                                                                                                      "NUM": "0"
+                                                                                                    }
+                                                                                                  }
+                                                                                                }
+                                                                                              },
+                                                                                              "next": {
+                                                                                                "block": {
+                                                                                                  "type": "thingBotC3_setServoAngle",
+                                                                                                  "id": "in_s3_open",
+                                                                                                  "fields": {
+                                                                                                    "SERVO": "3"
+                                                                                                  },
+                                                                                                  "inputs": {
+                                                                                                    "ANGLE": {
+                                                                                                      "shadow": {
+                                                                                                        "type": "math_number",
+                                                                                                        "id": "in_s3_open_a",
+                                                                                                        "fields": {
+                                                                                                          "NUM": "180"
+                                                                                                        }
+                                                                                                      }
+                                                                                                    }
+                                                                                                  },
+                                                                                                  "next": {
+                                                                                                    "block": {
+                                                                                                      "type": "control_wait",
+                                                                                                      "id": "in_w5",
+                                                                                                      "inputs": {
+                                                                                                        "DURATION": {
+                                                                                                          "shadow": {
+                                                                                                            "type": "math_number",
+                                                                                                            "id": "in_w5_d",
+                                                                                                            "fields": {
+                                                                                                              "NUM": "0.8"
+                                                                                                            }
+                                                                                                          }
+                                                                                                        }
+                                                                                                      },
+                                                                                                      "next": {
+                                                                                                        "block": {
+                                                                                                          "type": "thingBotC3_setServoAngle",
+                                                                                                          "id": "in_s3_close",
+                                                                                                          "fields": {
+                                                                                                            "SERVO": "3"
+                                                                                                          },
+                                                                                                          "inputs": {
+                                                                                                            "ANGLE": {
+                                                                                                              "shadow": {
+                                                                                                                "type": "math_number",
+                                                                                                                "id": "in_s3_close_a",
+                                                                                                                "fields": {
+                                                                                                                  "NUM": "0"
+                                                                                                                }
+                                                                                                              }
+                                                                                                            }
+                                                                                                          }
+                                                                                                        }
+                                                                                                      }
+                                                                                                    }
+                                                                                                  }
+                                                                                                }
+                                                                                              }
+                                                                                            }
+                                                                                          }
+                                                                                        }
+                                                                                      }
+                                                                                    }
+                                                                                  }
+                                                                                }
+                                                                              }
+                                                                            }
+                                                                          }
+                                                                        }
+                                                                      }
+                                                                    }
+                                                                  }
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "version": 3,
+  "state": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "event_whenarduinobegin",
+          "id": "flag_begin",
+          "x": 30,
+          "y": 30,
+          "next": {
+            "block": {
+              "type": "thingBotC3_init",
+              "id": "flag_init",
+              "next": {
+                "block": {
+                  "type": "thingBotC3_setServoAngle",
+                  "id": "flag_s1_0",
+                  "fields": { "SERVO": "1" },
+                  "inputs": { "ANGLE": { "shadow": { "type": "math_number", "id": "flag_a0", "fields": { "NUM": "0" } } } },
+                  "next": {
+                    "block": {
+                      "type": "thingBotC3_setMotor",
+                      "id": "flag_m1_fwd",
+                      "fields": { "MOTOR": "1", "DIRECTION": "forward" },
+                      "inputs": { "SPEED": { "shadow": { "type": "math_number", "id": "flag_sp1", "fields": { "NUM": "60" } } } },
+                      "next": {
+                        "block": {
+                          "type": "thingBotC3_setMotor",
+                          "id": "flag_m2_fwd",
+                          "fields": { "MOTOR": "2", "DIRECTION": "forward" },
+                          "inputs": { "SPEED": { "shadow": { "type": "math_number", "id": "flag_sp2", "fields": { "NUM": "60" } } } },
+                          "next": {
+                            "block": {
+                              "type": "control_wait",
+                              "id": "flag_w1",
+                              "inputs": { "DURATION": { "shadow": { "type": "math_number", "id": "flag_t1", "fields": { "NUM": "1.1" } } } },
+                              "next": {
+                                "block": {
+                                  "type": "thingBotC3_setMotor",
+                                  "id": "flag_m1_stop",
+                                  "fields": { "MOTOR": "1", "DIRECTION": "forward" },
+                                  "inputs": { "SPEED": { "shadow": { "type": "math_number", "id": "flag_sp0a", "fields": { "NUM": "0" } } } },
+                                  "next": {
+                                    "block": {
+                                      "type": "thingBotC3_setMotor",
+                                      "id": "flag_m2_stop",
+                                      "fields": { "MOTOR": "2", "DIRECTION": "forward" },
+                                      "inputs": { "SPEED": { "shadow": { "type": "math_number", "id": "flag_sp0b", "fields": { "NUM": "0" } } } },
+                                      "next": {
+                                        "block": {
+                                          "type": "thingBotC3_setServoAngle",
+                                          "id": "flag_s1_up",
+                                          "fields": { "SERVO": "1" },
+                                          "inputs": { "ANGLE": { "shadow": { "type": "math_number", "id": "flag_a105", "fields": { "NUM": "180" } } } },
+                                          "next": {
+                                            "block": {
+                                              "type": "control_wait",
+                                              "id": "flag_w2",
+                                              "inputs": { "DURATION": { "shadow": { "type": "math_number", "id": "flag_t2", "fields": { "NUM": "0.6" } } } },
+                                              "next": {
+                                                "block": {
+                                                  "type": "thingBotC3_setServoAngle",
+                                                  "id": "flag_s2_open",
+                                                  "fields": { "SERVO": "2" },
+                                                  "inputs": { "ANGLE": { "shadow": { "type": "math_number", "id": "flag_a0b", "fields": { "NUM": "0" } } } },
+                                                  "next": {
+                                                    "block": {
+                                                      "type": "control_wait",
+                                                      "id": "flag_w3",
+                                                      "inputs": { "DURATION": { "shadow": { "type": "math_number", "id": "flag_t3", "fields": { "NUM": "0.4" } } } },
+                                                      "next": {
+                                                        "block": {
+                                                          "type": "thingBotC3_setServoAngle",
+                                                          "id": "flag_s1_home",
+                                                          "fields": { "SERVO": "1" },
+                                                          "inputs": { "ANGLE": { "shadow": { "type": "math_number", "id": "flag_a0c", "fields": { "NUM": "0" } } } }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
