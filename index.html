@@ -1173,9 +1173,9 @@
               <div class="neural-node-title">🤖 1. Cài Robot</div>
               <div class="neural-node-sub">Cài đặt · 7 Robot · Phím PS2</div>
             </button>
-            <button class="neural-node" data-node="rules-v4" data-desc="Luật BTC: 10s xả bóng + 3p thi đấu + 30s End Game, bảng điểm &amp; lỗi phạt.">
+            <button class="neural-node" data-node="rules-v4" data-desc="Luật V4 Bảng THCS: 10s xả bóng + 3p thi đấu, Leo Thang ×1,0–1,8, bảng điểm &amp; lỗi phạt.">
               <div class="neural-node-title">📊 2. Luật &amp; Điểm</div>
-              <div class="neural-node-sub">Sân 240 cm · Máy tính điểm</div>
+              <div class="neural-node-sub">Sân 2,4 m · Luật V4 THCS · Máy tính điểm</div>
             </button>
           </div>
         </div>
@@ -1402,73 +1402,171 @@
 
       <!-- TAB 2: LUẬT CHƠI & MÁY TÍNH ĐIỂM -->
       <section id="rules-v4" class="panel">
-        <div class="callout warn" style="margin-top:0; margin-bottom:16px;">
-          <strong>Lưu ý phiên bản:</strong> Bộ cài <code>fanroc-v0.1.0</code> (06/11/2026) đang chạy trên máy dùng luật <strong>End Game 30s cuối đỗ Vùng Bảo Vệ</strong> và <strong>Tầng trang trí = Rãnh 1 (+5)</strong>. Bản cập nhật mới hơn (Luật V4) thay Vùng Bảo Vệ bằng <strong>Leo Thang Cứu Hỏa</strong> (hệ số nhân ×1,00–1,80).
+        <div class="callout" style="margin-top:0; margin-bottom:16px;">
+          <strong>Bảng Robotics THCS (lớp 6–9) · Hạng mục Mở rộng · Luật V4:</strong>
+          Sân vuông <strong>2.400 × 2.400 mm</strong>, rào bao quanh cao <strong>300 mm</strong>, mặt thảm EVA.
+          Một trận có <strong>4 đội</strong> chia thành 2 liên minh Đỏ – Xanh, cùng làm nhiệm vụ và nhận chung một
+          <em>Điểm trận</em>. Trận đấu: <strong>10 giây</strong> khởi động xả bóng (robot đứng yên) +
+          <strong>3 phút</strong> thi đấu, điều khiển bằng tay cầm PS2.
         </div>
+        <p style="margin:0 0 16px; color:var(--muted);">Đọc từ trái sang phải theo số thứ tự <strong>1 → 10</strong> là hiểu cả trận đấu:
+        bóng từ đâu ra, điểm từ đâu tới, lỗi bị trừ ở đâu. Vùng cam là phần việc của thí sinh, vùng xanh dương là phần của ban giám khảo.</p>
 
         <div class="grid grid-2">
-          <div class="card" id="rulesScoringCard">
-            <h2>⏱️ Tính điểm</h2>
-            <ul>
-              <li><strong>Sân thi đấu:</strong> Sân vuông <strong>240 cm</strong> có rào bao quanh. Nửa trái là liên minh Đỏ, nửa phải là liên minh Xanh.</li>
-              <li><strong>Thời gian:</strong> 10 giây đầu Hộp Phân Phối xả bóng (robot đứng yên) + <strong>3 phút thi đấu</strong> (trong đó <strong>30 giây cuối là End Game</strong> đưa robot về Vùng Bảo Vệ).</li>
-              <li><strong>Điểm chung:</strong> Cả 4 đội (2 Đỏ + 2 Xanh) cùng nhận chung một <em>Điểm trận</em>, sau đó trừ lỗi phạt riêng của từng đội.</li>
-            </ul>
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr><th>Hạng mục ghi điểm</th><th>Điểm</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td>Bóng cam trong Khu Chữa Cháy</td><td><strong style="color:var(--green)">+5</strong> / quả</td></tr>
-                  <tr><td>Bóng xanh ở Rãnh 1 (thấp nhất)</td><td><strong style="color:var(--green)">+5</strong> / quả</td></tr>
-                  <tr><td>Tầng trang trí (giữa Rãnh 1 &amp; 2)</td><td><strong>+5</strong> (<code>v0.1.0</code> tính = Rãnh 1; <code>V4</code> = 0)</td></tr>
-                  <tr><td>Bóng xanh ở Rãnh 2</td><td><strong style="color:var(--green)">+10</strong> / quả</td></tr>
-                  <tr><td>Bóng xanh ở Rãnh 3 (cao nhất)</td><td><strong style="color:var(--green)">+15</strong> / quả</td></tr>
-                  <tr><td>Cắm cờ trên đỉnh núi</td><td><strong style="color:var(--green)">+20</strong> / núi</td></tr>
-                  <tr><td>Cắm cờ trên núi có bóng xanh ở <strong>cả 3 rãnh</strong></td><td><strong style="color:var(--green)">+40</strong> / núi (thay cho +20)</td></tr>
-                  <tr><td>Mỗi robot đỗ <strong>một phần</strong> trong Vùng Bảo Vệ (<code>v0.1.0</code>)</td><td><strong style="color:var(--green)">+5</strong> / robot</td></tr>
-                  <tr><td>Mỗi robot đỗ <strong>hẳn</strong> trong Vùng Bảo Vệ (<code>v0.1.0</code>)</td><td><strong style="color:var(--green)">+10</strong> / robot</td></tr>
-                  <tr><td>Cả 2 robot của 1 liên minh đỗ hẳn (<code>v0.1.0</code>)</td><td><strong style="color:var(--green)">+10</strong> thưởng thêm / liên minh</td></tr>
-                  <tr><td>Bóng sai chỗ (cam trên núi / xanh ở Khu Chữa Cháy)</td><td><strong style="color:var(--red)">−3</strong> / quả</td></tr>
-                </tbody>
-              </table>
-            </div>
+          <!-- Sân đấu (Sân chung — không có số node) -->
+          <div class="card">
+            <h2>🏟️ Sân đấu — Vuông 2,4 × 2,4 m · rào 300 mm</h2>
+            <p><strong>Không phải làm gì</strong> — sân do ban tổ chức chuẩn bị sẵn. Đội chỉ cần nhớ vị trí các khu vực trên sân để tính đường chạy cho robot.</p>
+            <p>Sân vuông 2,4 × 2,4 m, rào bao quanh cao 300 mm, mặt thảm EVA, do ban tổ chức chuẩn bị sẵn trước trận. Nửa trái là vùng của Liên minh Đỏ, nửa phải của Liên minh Xanh. Trên sân bố trí sẵn Ngọn Núi Xanh, Khu Chữa Cháy, Hộp Phân Phối và Thang Cứu Hỏa.</p>
+            <p><em>Vì sao:</em> Sân là nền chung của cả trận: mọi nhiệm vụ đều diễn ra trên sân này và robot xuất phát trong vùng liên minh của mình, nên đội phải tính đường chạy theo vị trí các khu vực trên sân.</p>
           </div>
 
+          <!-- 1 · Trận đấu -->
           <div class="card">
-            <h2>⚖️ Lỗi trọng tài &amp; Giải đấu (8 đội)</h2>
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr><th>Mã</th><th>Lỗi trọng tài tự động</th><th>Mức phạt</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td><code>P12</code></td><td>Leo núi (trèo lên núi)</td><td>Lần 1: Cảnh cáo · Sau: −5</td></tr>
-                  <tr><td><code>S02</code></td><td>Vươn ra ngoài rào sân</td><td>Thẻ vàng (−10)</td></tr>
-                  <tr><td><code>P10</code></td><td>Cán cờ của robot khác trên sàn</td><td>Cảnh cáo</td></tr>
-                  <tr><td><code>G15</code></td><td>Chặn robot đội bạn &gt; 5 giây (trừ khi ở Vùng Bảo Vệ / Khu Tiếp Tế)</td><td>Thẻ vàng (−10) / Cảnh cáo</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <ul style="margin-top:12px;">
-              <li><strong>Thể thức Giải đấu:</strong> 8 đội đấu vòng xếp hạng, mỗi đội đấu <strong>4–10 trận</strong> (bốc thăm ngẫu nhiên đồng đội &amp; đối thủ mỗi lượt).</li>
-              <li><strong>Xếp hạng:</strong> Theo tổng điểm đội; bằng điểm thì so trận cao điểm nhất, rồi đến đội ít điểm phạt hơn.</li>
-              <li><strong>Bản V4 (mới hơn):</strong> Thay Vùng Bảo Vệ bằng <em>Leo Thang Cứu Hỏa</em> (Chạm +0,05 · Đất +0,10 · Nước +0,20; tối đa ×1,80).</li>
-            </ul>
+            <h2>1️⃣ Trận đấu — 4 đội · 2 liên minh Đỏ – Xanh</h2>
+            <p><strong>10 giây khởi động + 3 phút thi đấu</strong> · Trọng tài bấm giờ, ra hiệu bắt đầu và kết thúc.</p>
+            <p><strong>Cần làm gì:</strong> Nghe hiệu lệnh của trọng tài: 10 giây đầu đứng yên chờ xả bóng, nghe hiệu lệnh mới được điều khiển robot, và dừng ngay khi hết 3 phút.</p>
+            <p>Một trận có 4 đội thi chung trên một sân, chia thành 2 liên minh Đỏ – Xanh, mỗi liên minh 2 đội. Trọng tài là người điều hành trận: bấm giờ 10 giây khởi động rồi 3 phút thi đấu, ra hiệu bắt đầu và kết thúc. Đây là thể thức hợp tác: cả 4 đội cùng làm nhiệm vụ và nhận chung một điểm trận, không đối kháng loại nhau.</p>
+            <p><em>Vì sao:</em> Vì điểm là của chung, chiến thuật thắng không nằm ở việc hơn thua đội bạn, mà ở chỗ 4 robot phối hợp nhịp nhàng: ai lấy bóng cam, ai gieo mầm, ai cắm cờ, ai leo thang.</p>
+          </div>
+
+          <!-- 2 · Hộp Phân Phối -->
+          <div class="card">
+            <h2>2️⃣ Hộp Phân Phối — Nguồn bóng</h2>
+            <p>Chứa toàn bộ bóng của trận. <strong>Human Player mở hộp trong 10 giây khởi động, robot đứng yên.</strong></p>
+            <p><strong>Cần làm gì:</strong> Cử 1 bạn trong đội (Human Player) mở hộp ngay khi trận bắt đầu, xả hết bóng xuống sân trong 10 giây khởi động.</p>
+            <p>Hộp chứa toàn bộ bóng cam và bóng xanh của trận. Khi trận bắt đầu, một thành viên của đội (Human Player) mở hộp trong 10 giây khởi động để xả bóng xuống sân, trong lúc robot vẫn đứng yên.</p>
+            <p><em>Vì sao:</em> Chưa có bóng thì chưa làm được nhiệm vụ nào — hộp là điểm khởi đầu của cả hai luồng ghi điểm. Bóng rơi ở đâu quyết định robot nên chạy tuyến nào trước.</p>
+          </div>
+
+          <!-- 3 · Robot -->
+          <div class="card">
+            <h2>3️⃣ Robot — ThingBot · PS2 · gắp, đặt, cắm, leo</h2>
+            <p>Xuất phát <strong>≤ 300 × 300 mm</strong> · cao ≤ 850 mm · tối đa 4 động cơ DC, 5 servo · qua đủ <strong>24 mục kiểm tra</strong>.</p>
+            <p><strong>Cần làm gì:</strong> Chế tạo robot đúng luật V4, qua đủ 24 mục kiểm tra, rồi điều khiển bằng tay cầm PS2 để gắp bóng, đặt mầm, cắm cờ và leo thang.</p>
+            <p>Robot do đội tự chế theo Luật V4: lúc xuất phát tối đa 300 × 300 mm, cao tối đa 850 mm (không tính lá cờ), khi thi đấu chỉ mở rộng một chiều tối đa 500 mm. Mỗi robot đúng 1 mạch ThingBot, 1 tay cầm PS2, 2 pin 18650 đặt trong khay pin và bắt buộc có công tắc nguồn. Thí sinh điều khiển robot bằng tay cầm PS2 trong suốt 3 phút thi đấu.</p>
+            <p><em>Vì sao:</em> Robot là “tay chân” của mọi nhiệm vụ: gắp bóng, đặt mầm, cắm cờ và leo thang đều do robot thực hiện — cơ cấu gắp và khả năng leo quyết định phần lớn điểm số của cả trận.</p>
+          </div>
+
+          <!-- 4 · Bóng cam -->
+          <div class="card">
+            <h2>4️⃣ Bóng cam — Điểm cháy trong rừng — +5đ / bóng</h2>
+            <p><strong>+5 điểm / bóng</strong> khi đưa về đúng Khu Chữa Cháy.</p>
+            <p><strong>Cần làm gì:</strong> Gắp bóng cam trên sân và chở về Khu Chữa Cháy, thả cho bóng nằm gọn trong khu.</p>
+            <p>Bóng cam tượng trưng cho các điểm cháy trong rừng theo chủ đề Thanh Hoả. Robot gắp bóng cam và đưa về Khu Chữa Cháy để “dập lửa”.</p>
+            <p><em>Vì sao:</em> Là nhiệm vụ cơ bản: điểm không cao nhưng chắc chắn và làm được nhiều bóng — thường là việc robot làm ngay đầu trận để mở điểm.</p>
+          </div>
+
+          <!-- 5 · Bóng xanh -->
+          <div class="card">
+            <h2>5️⃣ Bóng xanh — Mầm cây gieo lại sau cháy — 5 – 10 – 15đ</h2>
+            <p>Đặt lên rãnh núi: <strong>5 – 10 – 15 điểm / bóng</strong> tùy rãnh.</p>
+            <p><strong>Cần làm gì:</strong> Gắp bóng xanh và đặt lên rãnh của Ngọn Núi Xanh — ưu tiên rãnh cao và gieo đủ cả 3 rãnh.</p>
+            <p>Bóng xanh tượng trưng cho mầm cây gieo lại sau cháy rừng. Robot gắp bóng xanh và đặt lên các rãnh của Ngọn Núi Xanh.</p>
+            <p><em>Vì sao:</em> Cùng một quả bóng, đặt ở rãnh càng cao điểm càng lớn, gấp tới 3 lần — đây là nơi kỹ năng điều khiển và cơ cấu nâng của robot tạo ra chênh lệch điểm.</p>
+          </div>
+
+          <!-- 6 · Khu Chữa Cháy -->
+          <div class="card">
+            <h2>6️⃣ Khu Chữa Cháy — Đích đến của bóng cam — +5đ / bóng</h2>
+            <p><strong>+5 điểm / bóng cam</strong> vào đúng khu.</p>
+            <p><strong>Cần làm gì:</strong> Đưa bóng cam vào đúng khu vực này và kiểm tra bóng nằm hẳn bên trong, không lăn ra ngoài.</p>
+            <p>Khu vực đích dành riêng cho bóng cam. Mỗi bóng cam được robot đưa vào đúng khu vực này được tính 5 điểm vào tổng nhiệm vụ.</p>
+            <p><em>Vì sao:</em> Đích rõ ràng nên đây là nguồn điểm ổn định; đội nào luân chuyển bóng cam nhanh, ít rơi vãi sẽ tích được nhiều điểm nền trước khi chuyển sang nhiệm vụ khó.</p>
+          </div>
+
+          <!-- 7 · Ngọn Núi Xanh -->
+          <div class="card">
+            <h2>7️⃣ Ngọn Núi Xanh — 3 rãnh mầm · lỗ cắm cờ ở đỉnh</h2>
+            <p>Rãnh 1: <strong>5đ</strong> · Rãnh 2: <strong>10đ</strong> · Rãnh 3: <strong>15đ</strong> mỗi bóng.</p>
+            <p><strong>Cần làm gì:</strong> Đặt mầm lên cả 3 rãnh, mỗi rãnh ít nhất 1 bóng, trước khi cắm cờ. Tuyệt đối không cho robot leo lên núi (lỗi P12).</p>
+            <p>Ngọn Núi Xanh có 3 rãnh để đặt mầm cây, điểm tăng theo chiều cao của rãnh. Trên đỉnh núi có lỗ để cắm lá cờ.</p>
+            <p><em>Vì sao:</em> Núi là “nút cổ chai” của điểm số: vừa cho điểm theo rãnh, vừa là điều kiện mở khóa điểm cờ gấp đôi — nên ưu tiên gieo đủ cả 3 rãnh trước khi cắm cờ.</p>
+          </div>
+
+          <!-- 8 · Lá cờ đỉnh núi -->
+          <div class="card">
+            <h2>8️⃣ Lá cờ đỉnh núi — Cắm vào lỗ đỉnh núi, đứng vững — 20đ → 40đ</h2>
+            <p><strong>20 điểm</strong> · tăng thành <strong>40 điểm</strong> nếu cả 3 rãnh đều có ít nhất 1 mầm cây.</p>
+            <p><strong>Cần làm gì:</strong> Cắm cờ vào lỗ trên đỉnh núi sau khi đã gieo đủ 3 rãnh, cắm chắc để cờ đứng vững đến hết trận.</p>
+            <p>Robot cắm lá cờ vào lỗ trên đỉnh Ngọn Núi Xanh và cờ phải đứng vững mới được tính điểm.</p>
+            <p><em>Vì sao:</em> Cờ là phần thưởng “ăn theo” nhiệm vụ gieo mầm: làm tốt bóng xanh trước thì cắm cờ lời gấp đôi — thứ tự làm nhiệm vụ quan trọng không kém kỹ năng điều khiển.</p>
+          </div>
+
+          <!-- 9 · Thang Cứu Hỏa -->
+          <div class="card">
+            <h2>9️⃣ Thang Cứu Hỏa — Robot leo &amp; treo mình cuối trận — ×1,0 – ×1,8</h2>
+            <p>Hệ số nhân <strong>×1,0 đến tối đa ×1,8</strong> cho toàn bộ điểm nhiệm vụ.</p>
+            <p><strong>Cần làm gì:</strong> Chừa thời gian cuối trận để robot leo và treo mình trên thang — leo càng cao, hệ số nhân điểm càng lớn.</p>
+            <p>Cuối trận, robot leo và treo mình trên Thang Cứu Hỏa. Mức leo đạt được tạo thành hệ số nhân áp dụng cho toàn bộ điểm nhiệm vụ của trận.</p>
+            <p><em>Vì sao:</em> Đây là khối “khuếch đại” của cả sơ đồ: nó không tự sinh điểm mà nhân mọi điểm đã kiếm được. Tổng nhiệm vụ càng cao, leo thang càng đáng giá — nhưng phải chừa đủ thời gian cuối trận để leo.</p>
+          </div>
+
+          <!-- 10 · Điểm trận -->
+          <div class="card">
+            <h2>🔟 Điểm trận — Điểm chung của cả 4 đội — Tổng × hệ số</h2>
+            <p><strong>Điểm trận = Tổng điểm nhiệm vụ × Hệ số Leo Thang</strong> (tối đa ×1,8) · bóng sai vị trí −3đ/bóng · thẻ vàng −10đ/lỗi.</p>
+            <p><strong>Cần làm gì:</strong> Đội không tự chấm — trọng tài tính và công bố. Việc của đội là làm đúng luật để điểm được công nhận hết.</p>
+            <p>Điểm trận do ban giám khảo chấm và công bố: cộng điểm chữa cháy, gieo mầm và cắm cờ thành tổng điểm nhiệm vụ, rồi nhân với hệ số Leo Thang. Bóng nằm sai vị trí quy định bị trừ 3 điểm mỗi bóng, mỗi thẻ vàng trừ 10 điểm. Điểm này là điểm chung của cả 4 đội trong trận.</p>
+            <p><em>Vì sao:</em> Mọi dây nối nhân quả trong sơ đồ đều chảy về khối này. Muốn điểm cao cần đồng thời ba việc: làm nhiều nhiệm vụ, tránh để bóng sai vị trí và phạm lỗi, và leo thang đạt hệ số cao.</p>
+          </div>
+
+          <!-- Lỗi & phạt (Ban giám khảo — không có số node) -->
+          <div class="card">
+            <h2>⚠️ Lỗi &amp; phạt — Trọng tài bắt lỗi ngay trong trận — Thẻ vàng −10đ</h2>
+            <p>Thẻ vàng: <strong>−10 điểm / lỗi</strong> · Bóng nằm sai vị trí quy định: <strong>−3 điểm / bóng</strong>.</p>
+            <p><strong>Cần làm gì:</strong> Tránh 4 lỗi: không leo lên núi (P12), thu tay robot khi ở gần rào (S02), không chặn robot đội bạn quá 5 giây (G15), không cán lên lá cờ (P10).</p>
+            <p>Trọng tài theo dõi cả trận và bắt lỗi ngay khi xảy ra: P12 robot leo lên Ngọn Núi Xanh, S02 tay robot vươn ra ngoài rào sân, G15 chặn robot đội bạn quá 5 giây, P10 cán lên lá cờ. Đội thi không tự trừ điểm của mình — trọng tài là người ghi lỗi và trừ vào Điểm trận.</p>
+            <p><em>Vì sao:</em> Hiểu rõ các lỗi này giúp đội tránh mất điểm oan: leo Thang Cứu Hỏa chứ không leo núi, thu tay robot khi ở gần rào, không chặn đường robot đội bạn, và cẩn thận đừng cán lên lá cờ.</p>
           </div>
         </div>
 
-        <!-- MÁY TÍNH ĐIỂM TƯƠNG TÁC -->
-        <div class="card" style="margin-top: 16px;">
-          <h2>🧮 Máy tính điểm FAnRoC (Hỗ trợ cả <code>v0.1.0</code> &amp; <code>V4</code>)</h2>
-          <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:10px;">
-            <span style="font-size:0.88rem; color:var(--muted); font-weight:600;">Chọn phiên bản luật:</span>
-            <select id="calcMode" style="background:var(--bg); color:var(--cyan); border:1px solid var(--cyan); border-radius:8px; padding:6px 10px; font-weight:700;">
-              <option value="v010" selected>Bản v0.1.0 (End Game Vùng Bảo Vệ)</option>
-              <option value="v4">Bản V4 (Leo Thang Cứu Hỏa)</option>
-            </select>
+        <!-- CÔNG THỨC CHỐT ĐIỂM -->
+        <div class="card" id="rulesScoringCard" style="margin-top: 16px;">
+          <h2>🧮 Công thức chốt điểm — Ban giám khảo tính cho cả 4 đội chung một điểm</h2>
+          <p style="font-size:1.05rem;"><strong>Điểm trận = [ 5đ × bóng cam về Khu Chữa Cháy + Mầm cây theo rãnh (5 / 10 / 15đ) + Cờ 20đ (40đ khi đủ 3 rãnh) ] × Hệ số Leo Thang (×1,0 – ×1,8)</strong></p>
+          <p>Trừ thêm 3 điểm cho mỗi bóng nằm sai vị trí quy định, thẻ vàng trừ 10 điểm mỗi lỗi. Vì điểm là điểm chung, 4 đội càng phối hợp tốt thì điểm trận càng cao.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Hạng mục ghi điểm</th><th>Điểm</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Bóng cam trong Khu Chữa Cháy</td><td><strong style="color:var(--green)">+5</strong> / quả</td></tr>
+                <tr><td>Bóng xanh ở Rãnh 1 (thấp nhất)</td><td><strong style="color:var(--green)">+5</strong> / quả</td></tr>
+                <tr><td>Bóng xanh ở Rãnh 2</td><td><strong style="color:var(--green)">+10</strong> / quả</td></tr>
+                <tr><td>Bóng xanh ở Rãnh 3 (cao nhất)</td><td><strong style="color:var(--green)">+15</strong> / quả</td></tr>
+                <tr><td>Cắm cờ trên đỉnh núi</td><td><strong style="color:var(--green)">+20</strong> / núi</td></tr>
+                <tr><td>Cắm cờ trên núi có bóng xanh ở <strong>cả 3 rãnh</strong></td><td><strong style="color:var(--green)">+40</strong> / núi (thay cho +20)</td></tr>
+                <tr><td>Leo Thang Cứu Hỏa (hệ số nhân toàn bộ điểm nhiệm vụ)</td><td><strong style="color:var(--green)">×1,0 – ×1,8</strong></td></tr>
+                <tr><td>Bóng sai chỗ (cam trên núi / xanh ở Khu Chữa Cháy)</td><td><strong style="color:var(--red)">−3</strong> / quả</td></tr>
+                <tr><td>Thẻ vàng</td><td><strong style="color:var(--red)">−10</strong> / lỗi</td></tr>
+              </tbody>
+            </table>
           </div>
+        </div>
+
+        <!-- LỖI TRỌNG TÀI -->
+        <div class="card" style="margin-top: 16px;">
+          <h2>⚖️ Lỗi trọng tài — mã lỗi &amp; mức phạt</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Mã</th><th>Lỗi</th><th>Mức phạt</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>P12</code></td><td>Leo núi (trèo lên núi)</td><td>Lần 1: Cảnh cáo · Sau: −5</td></tr>
+                <tr><td><code>S02</code></td><td>Vươn ra ngoài rào sân</td><td>Thẻ vàng (−10)</td></tr>
+                <tr><td><code>P10</code></td><td>Cán cờ của robot khác trên sàn</td><td>Cảnh cáo</td></tr>
+                <tr><td><code>G15</code></td><td>Chặn robot đội bạn &gt; 5 giây (trừ khi ở Vùng Bảo Vệ / Khu Tiếp Tế)</td><td>Thẻ vàng (−10) / Cảnh cáo</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- MÁY TÍNH ĐIỂM — LUẬT V4 DUY NHẤT -->
+        <div class="card" style="margin-top: 16px;">
+          <h2>🧮 Máy tính điểm — Luật V4 (Bảng THCS)</h2>
           <div class="calc-grid">
             <div class="field"><label>Bóng cam Khu Chữa Cháy (+5)</label><input type="number" id="cFireO" min="0" value="10"></div>
             <div class="field"><label>Bóng xanh Rãnh 1 (+5)</label><input type="number" id="cR1" min="0" value="2"></div>
@@ -1485,30 +1583,8 @@
             </div>
           </div>
 
-          <!-- Vùng Bảo Vệ (v0.1.0) -->
-          <div id="parkInputs" class="calc-grid" style="margin-top: 10px;">
-            <div class="field"><label>Liên minh Đỏ đỗ Vùng Bảo Vệ</label>
-              <select id="parkRed">
-                <option value="0">0 robot (0đ)</option>
-                <option value="5">1 robot một phần (+5)</option>
-                <option value="10">1 robot đỗ hẳn (+10)</option>
-                <option value="15">1 hẳn + 1 một phần (+15)</option>
-                <option value="30" selected>Cả 2 robot đỗ hẳn (+30)</option>
-              </select>
-            </div>
-            <div class="field"><label>Liên minh Xanh đỗ Vùng Bảo Vệ</label>
-              <select id="parkBlue">
-                <option value="0">0 robot (0đ)</option>
-                <option value="5">1 robot một phần (+5)</option>
-                <option value="10">1 robot đỗ hẳn (+10)</option>
-                <option value="15">1 hẳn + 1 một phần (+15)</option>
-                <option value="30" selected>Cả 2 robot đỗ hẳn (+30)</option>
-              </select>
-            </div>
-          </div>
-
           <!-- Leo Thang (V4) -->
-          <div id="climbInputs" class="calc-grid" style="margin-top: 10px; display:none;">
+          <div id="climbInputs" class="calc-grid" style="margin-top: 10px;">
             <div class="field"><label>Robot Đỏ 1 leo thang</label>
               <select id="climb1"><option value="0">Không leo (0)</option><option value="5">Chạm (+0,05)</option><option value="10">Đất (+0,10)</option><option value="20" selected>Nước (+0,20)</option></select>
             </div>
@@ -1524,26 +1600,28 @@
           </div>
 
           <div class="score-result">
-            <div class="stat-box"><div class="num" id="resMission">180</div><div class="lbl">Điểm bóng &amp; cờ</div></div>
-            <div class="stat-box"><div class="num" id="resMult">+60</div><div class="lbl" id="resMultLbl">Điểm Vùng Bảo Vệ</div></div>
-            <div class="stat-box"><div class="num" id="resMatch" style="color:var(--green)">240</div><div class="lbl">Điểm trận</div></div>
-            <div class="stat-box"><div class="num" id="resTeam" style="color:var(--orange)">240</div><div class="lbl">Điểm đội (sau phạt)</div></div>
+            <div class="stat-box"><div class="num" id="resMission">180</div><div class="lbl">Điểm nhiệm vụ</div></div>
+            <div class="stat-box"><div class="num" id="resMult">1,55</div><div class="lbl" id="resMultLbl">Hệ số nhân (k)</div></div>
+            <div class="stat-box"><div class="num" id="resMatch" style="color:var(--green)">279</div><div class="lbl">Điểm trận</div></div>
+            <div class="stat-box"><div class="num" id="resTeam" style="color:var(--orange)">279</div><div class="lbl">Điểm đội (sau phạt)</div></div>
           </div>
         </div>
 
-        <!-- ẢNH LUẬT CHƠI THỰC TẾ TRONG GAME -->
+        <!-- SƠ ĐỒ SÂN (chú thích số 2→8 như bản đồ nhỏ trong sơ đồ) -->
         <div class="card" style="margin-top: 16px;">
-          <h2>📸 Ảnh màn hình Luật chơi trong game <code>fanroc-v0.1.0</code></h2>
-          <div class="grid grid-2">
-            <div>
-              <img src="./assets/tifa-rules-1.png" alt="Luật chơi phần 1: Sân thi đấu, Một trận đấu, Bảng điểm" style="width:100%; border-radius:10px; border:1px solid var(--border);" />
-              <p style="margin-top:6px; font-size:0.84rem;"><strong>Sơ đồ sân 240 cm &amp; Bảng điểm:</strong> Chú ý vị trí 4 Ngọn Núi (A, B, C, D), 2 Vùng Bảo Vệ sát rào bên và 2 Khu Chữa Cháy ở góc xa.</p>
-            </div>
-            <div>
-              <img src="./assets/tifa-rules-2.png" alt="Luật chơi phần 2: Lỗi thường gặp và Giải đấu" style="width:100%; border-radius:10px; border:1px solid var(--border);" />
-              <p style="margin-top:6px; font-size:0.84rem;"><strong>Lỗi trọng tài &amp; Giải đấu 8 đội:</strong> Đấu tập chỉ nhắc lỗi không trừ điểm; Giải đấu bốc thăm ngẫu nhiên đồng đội mỗi lượt.</p>
-            </div>
-          </div>
+          <h2>🗺️ Sơ đồ sân thi đấu — nhìn từ trên xuống</h2>
+          <ul>
+            <li><strong>2 · Hộp Phân Phối</strong> — giữa mép trên sân, chứa toàn bộ bóng của trận, Human Player mở trong 10 giây khởi động.</li>
+            <li><strong>3 · Robot</strong> — đứng ở ô Xuất Phát Đỏ / Xanh ở hàng dưới sân khi bắt đầu trận.</li>
+            <li><strong>4 · Bóng cam</strong> — xả từ Hộp Phân Phối xuống sân, robot gắp đưa về Khu Chữa Cháy.</li>
+            <li><strong>5 · Bóng xanh</strong> — mầm cây xả từ Hộp Phân Phối, robot gắp đặt lên các rãnh của ngọn núi.</li>
+            <li><strong>6 · Khu Chữa Cháy (×2)</strong> — hai góc trên của sân, đích của bóng cam, +5đ mỗi bóng vào đúng khu.</li>
+            <li><strong>7 · Bốn ngọn núi A · B · C · D</strong> — rải giữa sân: đặt mầm lên các rãnh 5 · 10 · 15đ.</li>
+            <li><strong>8 · Lá cờ đỉnh núi</strong> — cắm vào lỗ trên đỉnh ngọn núi, cờ đứng vững mới tính điểm.</li>
+            <li><strong>Vùng Bảo Vệ · Khu Tiếp Tế · Khu Điều Khiển</strong> — không có khối riêng trên sơ đồ: Vùng Bảo Vệ và Khu Tiếp Tế chia hai phía Đỏ (trái) — Xanh (phải), Khu Điều Khiển ở mép dưới là nơi các bạn đứng lái.</li>
+          </ul>
+          <p style="margin-top:6px; font-size:0.84rem;">Sân vuông 2,4 × 2,4 m, rào cao 300 mm · Đỏ bên trái — Xanh bên phải.</p>
+          <p style="font-size:0.84rem; color:var(--muted);">Nguồn: Thể lệ Bảng Robotics THCS (hạng mục Mở rộng) của FAnRoC 2026–2027 trên fanroc2627open.vercel.app và Luật thi đấu robot V4 của HO (quy cách robot, 24 mục kiểm tra).</p>
         </div>
       </section>
 
@@ -2103,29 +2181,17 @@
     });
     renderRobot('maker');
 
-    // 4. Máy tính điểm FAnRoC (hỗ trợ cả v0.1.0 Vùng Bảo Vệ & V4 Leo Thang)
-    const calcIds = ['calcMode', 'cFireO', 'cR1', 'cR2', 'cR3', 'cFlag20', 'cFlag40', 'cWrong', 'cMinor', 'cYellow', 'parkRed', 'parkBlue', 'climb1', 'climb2', 'climb3', 'climb4'];
+    // 4. Máy tính điểm FAnRoC — Luật V4 Bảng THCS (Leo Thang Cứu Hỏa)
+    const calcIds = ['cFireO', 'cR1', 'cR2', 'cR3', 'cFlag20', 'cFlag40', 'cWrong', 'cMinor', 'cYellow', 'climb1', 'climb2', 'climb3', 'climb4'];
     function updateScore() {
       const val = id => Math.max(0, parseInt(document.getElementById(id).value || '0', 10));
-      const mode = document.getElementById('calcMode').value;
-      document.getElementById('parkInputs').style.display = mode === 'v010' ? 'grid' : 'none';
-      document.getElementById('climbInputs').style.display = mode === 'v4' ? 'grid' : 'none';
-
       const mission = val('cFireO') * 5 + val('cR1') * 5 + val('cR2') * 10 + val('cR3') * 15 + val('cFlag20') * 20 + val('cFlag40') * 40 - val('cWrong') * 3;
-      let match = mission;
-      if (mode === 'v010') {
-        const park = val('parkRed') + val('parkBlue');
-        match = mission + park;
-        document.getElementById('resMult').textContent = `+${park}`;
-        document.getElementById('resMultLbl').textContent = 'Điểm Vùng Bảo Vệ';
-      } else {
-        const multPct = 100 + val('climb1') + val('climb2') + val('climb3') + val('climb4');
-        match = mission > 0 ? Math.ceil((mission * multPct) / 100) : mission;
-        document.getElementById('resMult').textContent = `${Math.floor(multPct / 100)},${String(multPct % 100).padStart(2, '0')}`;
-        document.getElementById('resMultLbl').textContent = 'Hệ số nhân (k)';
-      }
+      const multPct = 100 + val('climb1') + val('climb2') + val('climb3') + val('climb4');
+      const match = mission > 0 ? Math.ceil((mission * multPct) / 100) : mission;
       const team = Math.max(0, match - 5 * val('cMinor') - 10 * val('cYellow'));
 
+      document.getElementById('resMult').textContent = `${Math.floor(multPct / 100)},${String(multPct % 100).padStart(2, '0')}`;
+      document.getElementById('resMultLbl').textContent = 'Hệ số nhân (k)';
       document.getElementById('resMission').textContent = mission;
       document.getElementById('resMatch').textContent = match;
       document.getElementById('resTeam').textContent = team;
