@@ -1070,6 +1070,7 @@
         <button class="tree-child" data-tree-lesson="ps2">🔴 Bài 8: Thi đấu PS2 hoàn chỉnh</button>
       </div>
       <button class="tree-item" data-tree-sub="bot-mau"><span>🦾 7. Bot mẫu</span></button>
+      <button class="tree-item" data-tree-sub="cach-choi"><span>🗺️ 8. Cách chơi</span></button>
     </div>
   </aside>
   <div id="leftEdgeTrigger" title="Rà chuột để mở cây menu"><div id="leftEdgeHandle">☰</div></div>
@@ -1196,6 +1197,10 @@
               <div class="neural-node-title">🦾 7. Bot mẫu</div>
               <div class="neural-node-sub">3 robot thi đấu · Mẫu A / B / C</div>
             </button>
+            <button class="neural-node" data-node="cach-choi" data-desc="Sơ đồ mạng lưới luật chơi cho HS chưa biết gì — 12 khối, 17 dây nối, bấm Chi tiết để xem giải thích.">
+              <div class="neural-node-title">🗺️ 8. Cách chơi</div>
+              <div class="neural-node-sub">Sơ đồ mạng lưới · 12 khối</div>
+            </button>
             <button class="neural-node" data-node="pro-tips" data-desc="Tối ưu động cơ TT (vùng chết 20%) và chiến thuật thi đấu.">
               <div class="neural-node-title">🏆 5. Chiến thuật</div>
               <div class="neural-node-sub">Mẹo ghi điểm · Leo thang</div>
@@ -1217,7 +1222,7 @@
 
       <div class="neural-preview" id="neuralPreview">
         <span>💡 <strong>Gợi ý nhánh đang chọn:</strong> <span id="neuralPreviewText">Cài đặt ThingBot FanRoc Game, xem 6 ảnh thực tế, 7 mẫu robot và bảng phím PS2.</span></span>
-        <span style="font-size:0.78rem; color:#0284c7; font-weight:700;" id="neuralProgressText">Đã khám phá: 1/8 nhánh</span>
+        <span style="font-size:0.78rem; color:#0284c7; font-weight:700;" id="neuralProgressText">Đã khám phá: 1/9 nhánh</span>
       </div>
     </section>
 
@@ -1236,6 +1241,7 @@
             <button class="subtab" data-sub="missions" title="3. 12 Nhiệm vụ">🐢<span class="tab-lbl"> 3. 12 Nhiệm vụ</span></button>
             <button class="subtab" data-sub="workshop-guide" title="6. Xưởng Code">🧩<span class="tab-lbl"> 6. Xưởng Code</span></button>
             <button class="subtab" data-sub="bot-mau" title="7. Bot mẫu">🦾<span class="tab-lbl"> 7. Bot mẫu</span></button>
+            <button class="subtab" data-sub="cach-choi" title="8. Cách chơi">🗺️<span class="tab-lbl"> 8. Cách chơi</span></button>
             <button class="subtab" data-sub="pro-tips" title="5. Chiến thuật">🏆<span class="tab-lbl"> 5. Chiến thuật</span></button>
           </div>
           <span class="tier-sep">›</span>
@@ -1252,7 +1258,7 @@
             <span class="crumb-sec" id="crumbSection">Chế độ chơi &amp; Thi đấu</span>
           </div>
           <div style="display:flex; gap:5px; align-items:center; flex-shrink:0; white-space:nowrap;">
-            <span style="font-size:0.75rem; color:#0284c7; font-weight:700;" id="navProgressBadge" title="Đã xem 1/8 nhánh">1/8</span>
+            <span style="font-size:0.75rem; color:#0284c7; font-weight:700;" id="navProgressBadge" title="Đã xem 1/9 nhánh">1/9</span>
             <button class="game-btn ghost" id="btnPrevTab" title="Nhánh trước" style="padding:3px 8px; font-size:0.8rem;">◀</button>
             <button class="game-btn" id="btnNextTab" title="Nhánh tiếp theo" style="padding:3px 8px; font-size:0.8rem;">▶</button>
           </div>
@@ -1902,6 +1908,1017 @@
           </article>
         </div>
       </section>
+      <!-- TAB 8: CÁCH CHƠI — MẠNG LƯỚI LUẬT CHƠI FANROC -->
+      <section id="cach-choi" class="panel">
+        <div class="card" id="cachChoiCard" style="border:2px solid rgba(37,99,235,0.55); background:linear-gradient(135deg, rgba(239,246,255,0.9), #ffffff);">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+            <h2 style="margin:0; color:#1d4ed8;">🗺️ 8. Cách chơi — Mạng Lưới Luật Chơi FANROC</h2>
+            <span style="font-size:0.78rem; font-weight:800; color:#1d4ed8; background:#dbeafe; padding:3px 10px; border-radius:999px;">12 khối · 17 dây nối</span>
+          </div>
+          <p style="margin:10px 0 0; font-size:0.9rem; color:#334155;">Sơ đồ cho học sinh chưa biết gì: bấm vào một khối để xem các dây liên kết của nó, bấm nút “Chi tiết” ở góc khối để xem giải thích đầy đủ.</p>
+        </div>
+
+<div class="wrap">
+<div class="intro-bar"><button class="intro-btn" id="cc-introToggle" type="button" aria-expanded="false" aria-controls="cc-introPanel">Giới thiệu</button></div>
+<div id="cc-introPanel" hidden>
+<header class="hero">
+<h1>Luật chơi FAnRoC dạng <span class="accent">sơ đồ khối Node-RED</span></h1>
+<p class="lede">Chỉ một sơ đồ duy nhất, đọc từ trái sang phải theo <b>số thứ tự 1 → 10</b> là hiểu cả trận đấu. Sơ đồ chia sẵn 3 vùng: vùng <b style="color:#c2410c">màu cam là phần việc của thí sinh</b>, vùng <b style="color:#1d4ed8">màu xanh dương là phần của ban giám khảo</b>, dải xám trên cùng là sân chung. Đi theo chiều mũi tên là thấy cái gì tạo ra cái gì: bóng từ đâu ra, điểm từ đâu tới, lỗi bị trừ ở đâu. Bấm vào một khối để thấy các dây liên kết của nó; bấm nút <b>Chi tiết</b> ở góc khối để tới phần giải thích <b>cần làm gì</b> và <b>vì sao làm</b>, kèm sơ đồ vị trí ngay bên dưới.</p>
+<div class="chips">
+<span class="chip"><span class="dot" style="background:#2563eb"></span>FAnRoC 2026–2027 · Hạng mục Mở rộng</span>
+<span class="chip"><span class="dot" style="background:#ea580c"></span>Chủ đề: Thanh Hoả — Cyan Flames</span>
+<span class="chip"><span class="dot" style="background:#16a34a"></span>12 khối · 17 dây nối · Đọc theo số 1 → 10</span>
+<a class="chip" href="#cc-h-rules">Cuộn xuống xem luật chi tiết ↓</a>
+</div>
+</header>
+<p class="sec-sub">Bắt đầu ở khối số <b>1 (Trận đấu)</b> rồi đi tiếp theo số thứ tự. Bấm vào một khối: các dây <b style="color:var(--blue)">đi vào</b> khối đó (nguyên nhân) sáng màu xanh dương, các dây <b style="color:var(--amber)">đi ra</b> (hệ quả) sáng màu cam — chỉ vậy thôi, trang đứng yên tại sơ đồ. Muốn xem giải thích đầy đủ của khối — <b>điểm số</b>, <b>cần làm gì</b> và <b>vì sao làm vậy</b> — bấm nút <b>Chi tiết</b> ở góc trên phải của khối, trang sẽ đưa bạn xuống đúng mục luật của khối đó. Kéo nền để di chuyển cả sơ đồ, kéo từng khối để dời vị trí của nó, cuộn chuột, nút + / − hoặc chụm 2 ngón tay để phóng to.</p>
+</div>
+
+<section aria-labelledby="h-map" style="margin-top:14px">
+<div class="sec-head"><h2 id="cc-h-map">Sơ đồ luật chơi — ai làm gì, điểm tính ra sao</h2></div>
+
+<div class="diagram-card" id="cc-diagramCard">
+<div class="toolbar">
+<div class="legend" aria-label="Chú thích">
+<span><span class="zone-sw" style="background:#fff7ed;border-color:#fdba74"></span>Vùng thí sinh làm</span>
+<span><span class="zone-sw" style="background:#eff6ff;border-color:#93c5fd"></span>Vùng ban giám khảo làm</span>
+<span><span class="zone-sw" style="background:#eef2f7;border-color:#cbd5e1"></span>Sân chung</span>
+<span><span class="port-sw"></span>Cổng vào / ra của khối</span>
+<span><span class="info-sw">i&nbsp; Chi tiết</span>Nút Chi tiết ở góc khối = đi tới phần giải thích</span>
+<span><span class="wire-sw"></span>Dây nối có mũi tên = nguyên nhân → hệ quả</span>
+<span><span class="cause-sw"></span>Nguyên nhân (đi vào)</span>
+<span><span class="effect-sw"></span>Hệ quả (đi ra)</span>
+</div>
+<button class="tbtn" id="cc-zoomOut" aria-label="Thu nhỏ">−</button>
+<button class="tbtn" id="cc-zoomIn" aria-label="Phóng to">+</button>
+<button class="tbtn" id="cc-resetBtn">Đặt lại</button>
+<button class="tbtn" id="cc-fsBtn">⛶ Toàn màn hình</button>
+</div>
+<div class="viewport" id="cc-viewport">
+<div class="sizer" id="cc-sizer">
+<div class="world" id="cc-world">
+<svg id="cc-wires" aria-hidden="true"></svg>
+</div>
+</div>
+<div class="fieldmap" id="cc-fieldMap">
+<div class="fm-head"><span class="fm-title">Sân thi đấu</span><button class="fm-toggle" id="cc-fmToggle" type="button" aria-expanded="false">Phóng to ⤢</button></div>
+<div class="fm-body" id="cc-fmBody" role="button" tabindex="0" aria-label="Phóng to bản đồ sân thi đấu"><span id="cc-fmSvg"></span></div>
+<div class="fm-legend" id="cc-fmLegend">
+<ul>
+<li><span class="fm-num">2</span><span><b>Hộp Phân Phối</b> — giữa mép trên sân, chứa toàn bộ bóng của trận, Human Player mở trong 10 giây khởi động.</span></li>
+<li><span class="fm-num">3</span><span><b>Robot</b> — đứng ở ô Xuất Phát Đỏ / Xanh ở hàng dưới sân khi bắt đầu trận.</span></li>
+<li><span class="fm-num">4</span><span><b>Bóng cam</b> — xả từ Hộp Phân Phối xuống sân, robot gắp đưa về Khu Chữa Cháy.</span></li>
+<li><span class="fm-num">5</span><span><b>Bóng xanh</b> — mầm cây xả từ Hộp Phân Phối, robot gắp đặt lên các rãnh của ngọn núi.</span></li>
+<li><span class="fm-num">6</span><span><b>Khu Chữa Cháy (×2)</b> — hai góc trên của sân, đích của bóng cam, +5đ mỗi bóng vào đúng khu.</span></li>
+<li><span class="fm-num">7</span><span><b>Bốn ngọn núi A · B · C · D</b> — rải giữa sân: đặt mầm lên các rãnh 5 · 10 · 15đ.</span></li>
+<li><span class="fm-num">8</span><span><b>Lá cờ đỉnh núi</b> — cắm vào lỗ trên đỉnh ngọn núi (vòng số 8 đánh dấu ở Núi A), cờ đứng vững mới tính điểm.</span></li>
+<li><i style="background:#dc2626"></i><span><b>Vùng Bảo Vệ · Khu Tiếp Tế · Khu Điều Khiển</b> — không có khối riêng trên sơ đồ: Vùng Bảo Vệ và Khu Tiếp Tế chia hai phía Đỏ (trái) — Xanh (phải), Khu Điều Khiển ở mép dưới là nơi các bạn đứng lái.</span></li>
+</ul>
+<div class="fm-cap">Vòng số đen trên sân là số thứ tự của khối tương ứng trên sơ đồ (đọc theo số 1 → 10): nhìn sân là biết ngay khu vực đó ứng với khối nào. Đúng bố cục sân thi đấu nhìn từ trên xuống · Sân vuông 2,4 × 2,4 m, rào cao 300 mm · Đỏ bên trái — Xanh bên phải.</div>
+</div>
+</div>
+<div class="detail" id="cc-detail" aria-live="polite"></div>
+</div>
+<div class="diagram-hint">Đọc theo số 1 → 10 trên góc mỗi khối · Vùng cam = thí sinh làm, vùng xanh dương = ban giám khảo làm · Kéo nền để di chuyển cả sơ đồ · Kéo từng khối để dời vị trí của khối đó, dây nối tự đi theo · Cuộn chuột / nút + − / chụm 2 ngón tay để zoom · Bấm vào khối chỉ làm sáng các dây liên kết của khối đó · Bấm vào dây nối để xem lý giải của dây · Bấm nút Chi tiết ở góc trên phải của khối để đi tới phần giải thích đầy đủ: điểm số, cần làm gì, vì sao làm · Bản đồ sân thu nhỏ nằm sát góc trên phải của khung: bấm vào để phóng to xem vị trí các khu vực trên sân, bấm vào một khối trên sơ đồ là bản đồ tự thu nhỏ lại · Vòng số đen trên sân là số thứ tự của khối tương ứng trên sơ đồ, nhìn sân là đối chiếu ngay được khu vực với khối.</div>
+</div>
+
+<div class="formula">
+<div class="f-title">CÔNG THỨC CHỐT ĐIỂM — BAN GIÁM KHẢO TÍNH CHO CẢ 4 ĐỘI CHUNG MỘT ĐIỂM</div>
+<div class="f-body">Điểm trận = [ <b>5đ × bóng cam về Khu Chữa Cháy</b> + <b>Mầm cây theo rãnh (5 / 10 / 15đ)</b> + <b>Cờ 20đ (40đ khi đủ 3 rãnh)</b> ] × <span class="gold">Hệ số Leo Thang (×1,0 – ×1,8)</span></div>
+<div class="f-note">Trừ thêm 3 điểm cho mỗi bóng nằm sai vị trí quy định, thẻ vàng trừ 10 điểm mỗi lỗi. Vì điểm là điểm chung, 4 đội càng phối hợp tốt thì điểm trận càng cao.</div>
+</div>
+
+</section>
+
+<section aria-labelledby="h-rules">
+<div class="sec-head"><h2 id="cc-h-rules">Luật chi tiết — cuộn xuống xem từng mục</h2></div>
+<p class="sec-sub">Cứ cuộn xuống là xem lần lượt hết 12 mục luật theo đúng thứ tự trận đấu. Sơ đồ nhỏ bên cạnh <b>luôn đi theo bạn</b>: mục luật đang xem sẽ sáng lên trên sơ đồ kèm vòng đánh dấu <b>“Bạn đang ở đây”</b>, để lúc nào bạn cũng biết mục này nằm ở đâu trong cả trận. Bấm vào một khối trên sơ đồ nhỏ để nhảy tới mục luật đó.</p>
+<div class="rules-grid">
+<div class="map-col">
+<div class="minimap-card">
+<div class="mm-head"><span class="here-dot"></span>VỊ TRÍ CỦA BẠN TRÊN SƠ ĐỒ</div>
+<svg id="cc-minimap" viewBox="0 0 1400 720" role="img" aria-label="Sơ đồ thu nhỏ đánh dấu vị trí mục luật đang xem"></svg>
+<div class="mm-cap" id="cc-mmCap"></div>
+<div class="mm-prog"><i id="cc-mmProgFill"></i></div>
+<div class="mm-count" id="cc-mmCount"></div>
+</div>
+</div>
+<div class="rules-list" id="cc-rulesList"></div>
+</div>
+</section>
+
+<footer>Số liệu theo thể lệ Bảng Robotics THCS (hạng mục Mở rộng) của FAnRoC 2026–2027 trên <a href="https://fanroc2627open.vercel.app/" target="_blank" rel="noopener">fanroc2627open.vercel.app</a> và Luật thi đấu robot V4 của HO (quy cách robot, 24 mục kiểm tra).</footer>
+</div>
+<style>
+/* === Nhanh 8 Cach choi: CSS so do goc, scope duoi #cach-choi, font he thong (khong Google Fonts) === */
+#cach-choi button, #cach-choi [role="button"]{min-height:2.25rem}
+#cach-choi{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+#cach-choi{--bg:#ffffff;--soft:#f6f7fb;--panel:#ffffff;--line:#d7dce8;--line2:#c3cbdd;--ink:#17203a;--muted:#5b6a8c;--faint:#8b97b5;--blue:#2563eb;--amber:#d97706;--red:#b91c1c;--radius:14px}
+#cach-choi *{box-sizing:border-box}
+#cach-choi{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;overflow-x:hidden}
+#cach-choi .wrap{max-width:1180px;margin:0 auto;padding:20px 16px 48px}
+#cach-choi .intro-bar{display:flex;justify-content:flex-start;padding-top:2px}
+#cach-choi .intro-btn{min-height:2.5rem;padding:8px 18px;cursor:pointer;border:1.6px solid var(--blue);border-radius:999px;background:#eff6ff;color:var(--blue);font-family:inherit;font-size:.92rem;font-weight:800}
+#cach-choi .intro-btn:hover{background:var(--blue);color:#fff}
+#cach-choi #cc-introPanel[hidden]{display:none!important}
+#cach-choi #cc-introPanel .sec-sub{margin:2px 0 4px}
+#cach-choi header.hero{padding:14px 2px 6px}
+#cach-choi .hero h1{margin:0 0 8px;font-size:clamp(1.55rem,4.5vw,2.55rem);font-weight:900;line-height:1.15;letter-spacing:-.01em}
+#cach-choi .hero h1 .accent{color:var(--blue)}
+#cach-choi .hero p.lede{margin:0;max-width:70ch;color:var(--muted);font-size:1rem}
+#cach-choi .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#cach-choi .chip{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--soft);font-size:.83rem;font-weight:600;color:var(--ink)}
+#cach-choi a.chip{text-decoration:none}
+#cach-choi a.chip:hover{border-color:var(--blue);color:var(--blue)}
+#cach-choi .chip .dot{width:9px;height:9px;border-radius:50%;flex:none}
+#cach-choi section{margin-top:26px;scroll-margin-top:10px}
+#cach-choi .sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+#cach-choi .sec-head h2{margin:0;font-size:clamp(1.2rem,3vw,1.6rem);font-weight:800}
+#cach-choi .sec-sub{margin:0 0 16px;color:var(--muted);max-width:76ch;font-size:.95rem}
+#cach-choi .formula{border:1px solid var(--line);border-left:5px solid var(--amber);border-radius:var(--radius);background:var(--soft);padding:16px 18px;margin-top:16px}
+#cach-choi .formula .f-title{font-size:.8rem;font-weight:800;color:var(--amber);letter-spacing:.05em;margin-bottom:8px}
+#cach-choi .formula .f-body{font-size:clamp(.95rem,2.6vw,1.12rem);font-weight:600;line-height:1.7}
+#cach-choi .formula .f-body b{color:var(--blue);font-weight:800}
+#cach-choi .formula .f-body .gold{color:var(--amber);font-weight:800}
+#cach-choi .formula .f-note{margin-top:8px;font-size:.86rem;color:var(--muted)}
+#cach-choi .diagram-card{border:1px solid var(--line2);border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 10px 34px rgba(23,32,58,.10)}
+#cach-choi .diagram-card:fullscreen{border-radius:0;display:flex;flex-direction:column}
+#cach-choi .diagram-card:fullscreen .viewport{flex:1;height:auto!important}
+#cach-choi .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--soft)}
+#cach-choi .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.79rem;color:var(--muted);margin-right:auto;align-items:center}
+#cach-choi .legend span{display:inline-flex;align-items:center;gap:6px}
+#cach-choi .legend .wire-sw{width:30px;height:0;border-top:3px solid #9aa7c4;border-radius:99px;position:relative}
+#cach-choi .legend .wire-sw::after{content:"";position:absolute;right:-1px;top:-5.5px;border-left:8px solid #9aa7c4;border-top:4px solid transparent;border-bottom:4px solid transparent}
+#cach-choi .legend .port-sw{width:11px;height:11px;border-radius:50%;background:#fff;border:3px solid #64748b;flex:none}
+#cach-choi .legend .cause-sw, #cach-choi .legend .effect-sw{width:22px;height:0;border-top:4px solid var(--blue);border-radius:99px}
+#cach-choi .legend .effect-sw{border-color:var(--amber)}
+#cach-choi .legend .zone-sw{width:17px;height:13px;border:1.8px solid;border-radius:3px;flex:none}
+#cach-choi .tbtn{min-width:40px;padding:7px 12px;cursor:pointer;border:1px solid var(--line2);border-radius:9px;background:#fff;color:var(--ink);font-family:inherit;font-size:.85rem;font-weight:700}
+#cach-choi .tbtn:hover{border-color:var(--blue);color:var(--blue)}
+#cach-choi .viewport{position:relative;height:700px;overflow:hidden;background-color:#fdfdfe;background-image:radial-gradient(rgba(100,116,139,.20) 1.1px,transparent 1.1px);background-size:22px 22px;cursor:grab;touch-action:none}
+#cach-choi .viewport:active{cursor:grabbing}
+#cach-choi .sizer{position:relative}
+#cach-choi .viewport.scrollmode{overflow:auto;touch-action:auto;cursor:default}
+#cach-choi .viewport.scrollmode:active{cursor:default}
+#cach-choi .world{position:absolute;left:0;top:0;transform-origin:0 0}
+#cach-choi svg#cc-wires{position:absolute;inset:0;overflow:visible}
+#cach-choi .edge{fill:none;stroke:#9aa7c4;stroke-width:2.2;transition:opacity .2s,stroke .2s}
+#cach-choi .edge.support{stroke:#aeb9d0;stroke-dasharray:6 5}
+#cach-choi .edge.mult{stroke:var(--amber);stroke-dasharray:7 5}
+#cach-choi .edge.penalty{stroke:#dc2626;stroke-dasharray:7 5}
+#cach-choi .edge.frame{stroke:#8fa0c4}
+#cach-choi .edge.cause{stroke:var(--blue)!important;stroke-width:3.6;stroke-dasharray:none;opacity:1}
+#cach-choi .edge.effect{stroke:var(--amber)!important;stroke-width:3.6;stroke-dasharray:none;opacity:1}
+#cach-choi .edge.sel{stroke:var(--blue)!important;stroke-width:3.6;stroke-dasharray:none;opacity:1}
+#cach-choi .edge.dim{opacity:.10}
+#cach-choi .edge-hit{fill:none;stroke:transparent;stroke-width:20;pointer-events:stroke;cursor:pointer}
+#cach-choi .edge-hit:hover + .edge{stroke:#64748b}
+#cach-choi .flowdot{pointer-events:none}
+#cach-choi .edge-label rect{fill:#ffffff;stroke:#aeb9d0;stroke-width:1.2}
+#cach-choi .edge-label text{fill:#33415e;font-weight:700}
+#cach-choi .node{position:absolute;transform:translate(-50%,-50%);padding:0;cursor:pointer;font-family:inherit;color:var(--ink);background:#fff;border:1.6px solid var(--c);border-radius:10px;box-shadow:0 2px 8px rgba(23,32,58,.14);text-align:left;transition:opacity .2s,box-shadow .2s,border-color .2s;z-index:2;overflow:visible}
+#cach-choi .node:hover, #cach-choi .node:focus-visible{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 30%,transparent),0 4px 14px rgba(23,32,58,.18);outline:none}
+#cach-choi .node.sel{box-shadow:0 0 0 3px var(--c),0 6px 18px rgba(23,32,58,.22)}
+#cach-choi .node.dim{opacity:.25}
+#cach-choi .node .n-num{position:absolute;top:-11px;left:-11px;width:25px;height:25px;border-radius:50%;background:var(--ink);color:#fff;font-size:.8rem;font-weight:800;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(23,32,58,.3);z-index:4}
+#cach-choi .node .n-head{display:flex;align-items:center;gap:8px;padding:7px 12px;border-bottom:1px solid color-mix(in srgb,var(--c) 35%,#e5e9f2);background:color-mix(in srgb,var(--c) 13%,#fff);border-radius:9px 9px 0 0}
+#cach-choi .node .n-ico{width:26px;height:26px;border-radius:7px;background:var(--c);display:grid;place-items:center;flex:none;color:#fff}
+#cach-choi .node .n-name{font-size:.9rem;font-weight:800;line-height:1.15;white-space:nowrap}
+#cach-choi .node .n-body{padding:6px 12px 8px}
+#cach-choi .node .n-sub{display:block;font-size:.74rem;color:var(--muted);line-height:1.35}
+#cach-choi .node .n-tag{display:inline-block;margin-top:5px;font-size:.68rem;font-weight:800;color:#fff;background:var(--c);border-radius:999px;padding:1px 8px}
+#cach-choi .node .port{position:absolute;top:50%;width:13px;height:13px;border-radius:50%;background:#fff;border:3.4px solid var(--c);transform:translateY(-50%);z-index:3}
+#cach-choi .node .port.in{left:-8px}
+#cach-choi .node .port.out{right:-8px}
+#cach-choi .node .port.t, #cach-choi .node .port.b{left:50%;transform:translateX(-50%);display:none}
+#cach-choi .node .port.t{top:-8px}
+#cach-choi .node .port.b{bottom:-8px;top:auto}
+#cach-choi .world.mobile .port.t, #cach-choi .world.mobile .port.b{display:block}
+#cach-choi .world .port.on{display:block}
+#cach-choi .node{cursor:grab;touch-action:none}
+#cach-choi .node.dragging{cursor:grabbing;z-index:6;box-shadow:0 0 0 3px var(--c),0 10px 26px rgba(23,32,58,.30)}
+#cach-choi .node .n-info{position:absolute;top:-24px;right:-10px;height:30px;padding:0 11px 0 8px;border-radius:999px;background:#fff;border:2.2px solid var(--c);color:var(--c);display:inline-flex;align-items:center;gap:5px;z-index:5;box-shadow:0 2px 7px rgba(23,32,58,.28);cursor:pointer;font-size:.78rem;font-weight:800;line-height:1;white-space:nowrap}
+#cach-choi .node .n-info:hover{background:var(--c);color:#fff}
+#cach-choi .node .n-info svg{display:block;flex:none}
+#cach-choi .world.mobile .n-info{height:48px;top:-36px;right:-12px;border-width:2.6px;font-size:1rem;padding:0 16px 0 12px;gap:6px}
+#cach-choi .legend .info-sw{height:21px;border-radius:999px;border:2px solid var(--blue);color:var(--blue);display:inline-flex;align-items:center;padding:0 9px;font-weight:800;font-size:.72rem;flex:none;background:#fff;white-space:nowrap}
+#cach-choi .world.mobile .n-name{font-size:1.14rem}
+#cach-choi .world.mobile .n-sub{font-size:.92rem}
+#cach-choi .world.mobile .n-tag{font-size:.8rem}
+#cach-choi .world.mobile .n-ico{width:32px;height:32px}
+#cach-choi .diagram-hint{padding:10px 14px;font-size:.83rem;color:var(--faint);border-top:1px solid var(--line);background:var(--soft)}
+#cach-choi .fieldmap{position:absolute;top:10px;right:10px;z-index:30;width:112px;border:1px solid var(--line2);border-radius:12px;background:#fff;box-shadow:0 10px 26px rgba(23,32,58,.22);overflow:hidden;transition:width .3s ease}
+#cach-choi .fieldmap.open{width:min(480px,calc(100% - 20px))}
+#cach-choi .fm-head{display:flex;align-items:center;gap:6px;padding:6px 8px;background:var(--soft);border-bottom:1px solid var(--line)}
+#cach-choi .fieldmap:not(.open) .fm-head{justify-content:center}
+#cach-choi .fieldmap:not(.open) .fm-title{display:none}
+#cach-choi .fm-title{font-size:.78rem;font-weight:800;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cach-choi .fm-toggle{flex:none;min-height:34px;padding:5px 10px;cursor:pointer;border:1.6px solid var(--blue);border-radius:999px;background:#eff6ff;color:var(--blue);font-family:inherit;font-size:.74rem;font-weight:800;white-space:nowrap}
+#cach-choi .fm-toggle:hover{background:var(--blue);color:#fff}
+#cach-choi .fm-body{cursor:zoom-in;line-height:0}
+#cach-choi .fieldmap.open .fm-body{cursor:default}
+#cach-choi .fm-body svg{width:100%;height:auto;display:block}
+#cach-choi .fm-legend{display:none;padding:10px 12px 12px;border-top:1px solid var(--line)}
+#cach-choi .fieldmap.open .fm-legend{display:block}
+#cach-choi .fm-legend ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+#cach-choi .fm-legend li{display:flex;gap:8px;align-items:flex-start;font-size:.84rem;line-height:1.4}
+#cach-choi .fm-legend li i{width:11px;height:11px;border-radius:3px;flex:none;margin-top:4px}
+#cach-choi .fm-legend li .fm-num{width:21px;height:21px;border-radius:50%;background:#17203a;color:#fff;font-size:.74rem;font-weight:800;display:inline-grid;place-items:center;flex:none;margin-top:1px;border:2px solid #fff;box-shadow:0 1px 4px rgba(23,32,58,.35)}
+#cach-choi .fm-legend li b{font-weight:800}
+#cach-choi .fm-cap{margin-top:9px;font-size:.78rem;color:var(--muted)}
+@media(max-width:760px){#cach-choi .fieldmap{width:52px}
+#cach-choi .fieldmap .fm-head{display:none}
+#cach-choi .fieldmap.open{width:calc(100% - 16px)}
+#cach-choi .fieldmap.open .fm-head{display:flex}
+#cach-choi .fm-title{font-size:.8rem}
+#cach-choi .fm-toggle{font-size:.74rem;padding:5px 10px}}
+@media(prefers-reduced-motion:reduce){#cach-choi .fieldmap{transition:none}}
+@media(max-width:760px){#cach-choi .viewport{height:620px}
+#cach-choi .toolbar{gap:6px}
+#cach-choi .tbtn{padding:6px 9px;font-size:.8rem}}
+#cach-choi .detail{position:absolute;left:10px;right:10px;bottom:10px;z-index:40;max-height:68%;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;border:1px solid var(--line2);border-radius:var(--radius);background:#fff;box-shadow:0 14px 38px rgba(23,32,58,.28);padding:18px;display:none}
+@media(max-width:760px){#cach-choi .detail{left:8px;right:8px;bottom:8px;max-height:62%;padding:14px}}
+#cach-choi .detail.open{display:block}
+#cach-choi .detail .d-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#cach-choi .detail .d-badge{width:46px;height:46px;border-radius:12px;flex:none;display:grid;place-items:center;color:#fff}
+#cach-choi .detail h3{margin:0;font-size:1.25rem;font-weight:800}
+#cach-choi .detail .d-cat{font-size:.78rem;font-weight:700;color:var(--muted);letter-spacing:.04em}
+#cach-choi .detail .d-role{font-size:.72rem;font-weight:800;padding:4px 11px;border-radius:999px;letter-spacing:.03em}
+#cach-choi .detail .d-close{margin-left:8px;width:40px;height:40px;border-radius:10px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:1.05rem}
+#cach-choi .detail .d-back{display:inline-flex;align-items:center;gap:7px;margin-left:auto;min-height:40px;padding:8px 15px;cursor:pointer;border:1.6px solid var(--blue);border-radius:10px;background:#eff6ff;color:var(--blue);font-family:inherit;font-size:.9rem;font-weight:800;white-space:nowrap}
+#cach-choi .detail .d-back:hover{background:var(--blue);color:#fff}
+#cach-choi .detail .d-back-bottom{margin:16px 0 0}
+@media(max-width:560px){#cach-choi .detail .d-back{padding:8px 11px;font-size:.84rem}}
+#cach-choi .detail .d-points{margin-top:12px;padding:10px 14px;border-radius:10px;background:#fffbeb;border:1px solid #fcd34d;font-weight:700;font-size:.95rem;color:#92400e}
+#cach-choi .detail .d-do{margin-top:12px;padding:12px 14px;border-radius:10px;background:#f0fdf4;border:1px solid #bbf7d0;font-size:.95rem}
+#cach-choi .detail .d-do b{color:#15803d}
+#cach-choi .detail p.d-desc{margin:12px 0 0;font-size:.97rem}
+#cach-choi .detail .d-why{margin-top:12px;padding:12px 14px;border-radius:10px;background:#eff6ff;border:1px solid #bfdbfe;font-size:.93rem}
+#cach-choi .detail .d-why b{color:var(--blue)}
+#cach-choi .cols{display:grid;gap:14px;margin-top:14px}
+@media(min-width:760px){#cach-choi .cols{grid-template-columns:1fr 1fr}}
+#cach-choi .l-title{font-size:.8rem;font-weight:800;letter-spacing:.04em;margin-bottom:8px}
+#cach-choi .l-title.cause{color:var(--blue)}
+#cach-choi .l-title.effect{color:var(--amber)}
+#cach-choi .linkrow{display:flex;gap:8px;align-items:flex-start;width:100%;text-align:left;padding:9px 12px;margin-bottom:7px;cursor:pointer;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink);font-family:inherit;font-size:.9rem}
+#cach-choi .linkrow:hover{border-color:var(--blue)}
+#cach-choi .linkrow .nd{font-weight:700;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+#cach-choi .linkrow .nd i{width:9px;height:9px;border-radius:50%;flex:none}
+#cach-choi .linkrow .ex{color:var(--muted)}
+#cach-choi .empty-note{font-size:.88rem;color:var(--muted);padding:8px 2px}
+#cach-choi .rules-grid{display:grid;grid-template-columns:400px 1fr;gap:22px;align-items:start}
+#cach-choi .map-col{position:sticky;top:14px}
+#cach-choi .minimap-card{border:1px solid var(--line2);border-radius:14px;background:#fff;box-shadow:0 8px 26px rgba(23,32,58,.10);padding:12px 12px 14px}
+#cach-choi .mm-head{font-size:.78rem;font-weight:800;letter-spacing:.05em;color:var(--muted);margin-bottom:8px;display:flex;align-items:center;gap:7px}
+#cach-choi .mm-head .here-dot{width:10px;height:10px;border-radius:50%;background:var(--red);flex:none;box-shadow:0 0 0 3px rgba(185,28,28,.18)}
+#cach-choi svg#cc-minimap{width:100%;height:auto;display:block}
+#cach-choi .mm-edge{fill:none;stroke:#c3cbdd;stroke-width:3}
+#cach-choi .mm-edge.mm-on{stroke-width:6}
+#cach-choi .mm-node{cursor:pointer}
+#cach-choi .mm-node rect{fill:#ffffff;stroke-width:3.5}
+#cach-choi .mm-node text{font-weight:800;fill:var(--ink)}
+#cach-choi .mm-node.mm-on rect{stroke-width:9}
+#cach-choi .mm-pulse{fill:none;stroke-width:4;transform-box:fill-box;transform-origin:center;animation:cc-mmpulse 1.7s ease-out infinite;pointer-events:none}
+@keyframes cc-cc-mmpulse{0%{transform:scale(.5);opacity:.95}70%{transform:scale(1.25);opacity:0}100%{transform:scale(1.25);opacity:0}}
+#cach-choi #cc-mmLabel{font-weight:800;fill:var(--ink);paint-order:stroke;stroke:#ffffff;stroke-width:6px;stroke-linejoin:round}
+#cach-choi .mm-cap{margin-top:10px;font-size:.95rem}
+#cach-choi .mm-cap b{font-weight:800}
+#cach-choi .mm-prog{height:8px;border-radius:99px;background:#e8ecf4;margin-top:10px;overflow:hidden}
+#cach-choi .mm-prog i{display:block;height:100%;background:var(--blue);border-radius:99px;transition:width .35s ease}
+#cach-choi .mm-count{margin-top:7px;font-size:.8rem;font-weight:700;color:var(--muted)}
+#cach-choi .rule-card{border:1px solid var(--line);border-radius:14px;background:#fff;padding:18px;margin-bottom:16px;scroll-margin-top:20px;transition:border-color .25s,box-shadow .25s}
+#cach-choi .rule-card.active{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.16),0 8px 24px rgba(23,32,58,.08)}
+#cach-choi .rule-card .r-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#cach-choi .rule-card .r-badge{width:44px;height:44px;border-radius:12px;flex:none;display:grid;place-items:center;color:#fff}
+#cach-choi .rule-card h3{margin:0;font-size:1.18rem;font-weight:800}
+#cach-choi .rule-card .r-cat{font-size:.75rem;font-weight:700;color:var(--muted);letter-spacing:.04em}
+#cach-choi .rule-card .r-step{margin-left:auto;font-size:.75rem;font-weight:800;color:var(--muted);background:var(--soft);border:1px solid var(--line);padding:4px 11px;border-radius:999px}
+#cach-choi .rule-card .d-role{font-size:.72rem;font-weight:800;padding:4px 11px;border-radius:999px;letter-spacing:.03em}
+#cach-choi .rule-card .r-points{margin-top:12px;padding:10px 14px;border-radius:10px;background:#fffbeb;border:1px solid #fcd34d;font-weight:700;font-size:.95rem;color:#92400e}
+#cach-choi .rule-card .r-do{margin-top:12px;padding:12px 14px;border-radius:10px;background:#f0fdf4;border:1px solid #bbf7d0;font-size:.97rem}
+#cach-choi .rule-card .r-do b{color:#15803d}
+#cach-choi .rule-card p.r-desc{margin:12px 0 0;font-size:.97rem}
+#cach-choi .rule-card .r-why{margin-top:12px;padding:12px 14px;border-radius:10px;background:#eff6ff;border:1px solid #bfdbfe;font-size:.94rem}
+#cach-choi .rule-card .r-why b{color:var(--blue)}
+#cach-choi .r-goto{margin-top:14px;padding:8px 14px;cursor:pointer;border:1px solid var(--line2);border-radius:9px;background:#fff;color:var(--blue);font-family:inherit;font-size:.88rem;font-weight:700}
+#cach-choi .r-goto:hover{border-color:var(--blue);background:#eff6ff}
+@media(max-width:900px){#cach-choi .rules-grid{display:block}
+#cach-choi .map-col{position:sticky;top:0;z-index:8;background:var(--bg);padding:10px 0 12px;margin:0 -2px}
+#cach-choi .minimap-card{max-width:340px;margin:0 auto;padding:10px 10px 12px}
+#cach-choi .mm-cap{font-size:.9rem}
+#cach-choi .rule-card{scroll-margin-top:262px;padding:16px}}
+#cach-choi footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:var(--faint);font-size:.85rem}
+#cach-choi footer a{color:var(--muted)}
+@media(prefers-reduced-motion:reduce){#cach-choi .node, #cach-choi .edge, #cach-choi .mm-prog i{transition:none}
+#cach-choi .mm-pulse{animation:none;opacity:.7}}
+</style>
+<script>
+/* === Nhanh 8 Cach choi: JS so do goc, namespace cc-, lazy-init qua window.__ccInit === */
+
+var ICONS={target:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.5" fill="#fff"/>',grid:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 12h16M12 4v16"/>',robot:'<rect x="5" y="9" width="14" height="10" rx="2.5"/><path d="M12 9V5"/><circle cx="9.5" cy="13.5" r="0.6" fill="#fff"/><circle cx="14.5" cy="13.5" r="0.6" fill="#fff"/><path d="M9.5 16.5h5"/>',box:'<path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/>',flame:'<path d="M12 21c3.9 0 6.5-2.6 6.5-6.1 0-2.9-1.9-4.9-3.2-6.3C14.1 7.2 13.2 5.6 13.2 3.4 10.6 5.2 8.4 7.7 8.4 11c-.9-.6-1.6-1.4-2.1-2.5C5.8 9.9 5.5 12 5.5 14.9 5.5 18.4 8.1 21 12 21z"/>',drop:'<path d="M12 3.5s6 6.2 6 10a6 6 0 1 1-12 0c0-3.8 6-10 6-10z"/>',sprout:'<path d="M12 21v-8"/><path d="M12 13c0-3.3-2.7-5-6.5-5 0 3.8 2.2 6 5.5 6"/><path d="M12 10c0-3 2.2-4.5 5.5-4.5 0 3.3-1.8 5.5-4.8 5.5"/>',mountain:'<path d="M3 19l6-10.5L13 15l2.8-4L21 19z"/>',flag:'<path d="M6 21.5v-17"/><path d="M6 5h11l-2.6 3.5L17 12H6"/>',ladder:'<path d="M8 3v18M16 3v18M8 8h8M8 13h8M8 18h8"/>',trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 5.5H5a3 3 0 0 0 3 3.5M16 5.5h3a3 3 0 0 1-3 3.5"/><path d="M12 13v3.5M8.5 20.5h7"/>',alert:'<path d="M12 4L2.8 20h18.4z"/><path d="M12 10v4.6"/><circle cx="12" cy="17.3" r="0.5" fill="#fff"/>'};
+function iconSVG(n,size){return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+ICONS[n.icon]+'</svg>'}
+
+var ROLES={ts:{label:"THÍ SINH LÀM",bg:"#ffedd5",fg:"#9a3412"},gk:{label:"BAN GIÁM KHẢO LÀM",bg:"#dbeafe",fg:"#1e40af"},chung:{label:"SÂN CHUNG · BTC CHUẨN BỊ",bg:"#e2e8f0",fg:"#334155"}};
+
+var NODES={
+ san:{name:"Sân đấu",sub:"Vuông 2,4 × 2,4 m · rào 300 mm",tag:"",color:"#64748b",cat:"Sân chung",icon:"grid",role:"chung",num:0,points:"",do:"Không phải làm gì — sân do ban tổ chức chuẩn bị sẵn. Đội chỉ cần nhớ vị trí các khu vực trên sân để tính đường chạy cho robot.",desc:"Sân vuông 2,4 × 2,4 m, rào bao quanh cao 300 mm, mặt thảm EVA, do ban tổ chức chuẩn bị sẵn trước trận. Nửa trái là vùng của Liên minh Đỏ, nửa phải của Liên minh Xanh. Trên sân bố trí sẵn Ngọn Núi Xanh, Khu Chữa Cháy, Hộp Phân Phối và Thang Cứu Hỏa.",why:"Sân là nền chung của cả trận: mọi nhiệm vụ đều diễn ra trên sân này và robot xuất phát trong vùng liên minh của mình, nên đội phải tính đường chạy theo vị trí các khu vực trên sân."},
+ tran:{name:"Trận đấu",sub:"4 đội · 2 liên minh Đỏ – Xanh",tag:"10 giây + 3 phút",color:"#0284c7",cat:"Ban giám khảo — điều hành trận",icon:"target",role:"gk",num:1,points:"10 giây khởi động + 3 phút thi đấu · Trọng tài bấm giờ, ra hiệu bắt đầu và kết thúc",do:"Nghe hiệu lệnh của trọng tài: 10 giây đầu đứng yên chờ xả bóng, nghe hiệu lệnh mới được điều khiển robot, và dừng ngay khi hết 3 phút.",desc:"Một trận có 4 đội thi chung trên một sân, chia thành 2 liên minh Đỏ – Xanh, mỗi liên minh 2 đội. Trọng tài là người điều hành trận: bấm giờ 10 giây khởi động rồi 3 phút thi đấu, ra hiệu bắt đầu và kết thúc. Đây là thể thức hợp tác: cả 4 đội cùng làm nhiệm vụ và nhận chung một điểm trận, không đối kháng loại nhau.",why:"Vì điểm là của chung, chiến thuật thắng không nằm ở việc hơn thua đội bạn, mà ở chỗ 4 robot phối hợp nhịp nhàng: ai lấy bóng cam, ai gieo mầm, ai cắm cờ, ai leo thang."},
+ hop:{name:"Hộp Phân Phối",sub:"Chứa toàn bộ bóng của trận",tag:"Nguồn bóng",color:"#0d9488",cat:"Thí sinh — mở màn trận",icon:"box",role:"ts",num:2,points:"Human Player mở hộp trong 10 giây khởi động, robot đứng yên",do:"Cử 1 bạn trong đội (Human Player) mở hộp ngay khi trận bắt đầu, xả hết bóng xuống sân trong 10 giây khởi động.",desc:"Hộp chứa toàn bộ bóng cam và bóng xanh của trận. Khi trận bắt đầu, một thành viên của đội (Human Player) mở hộp trong 10 giây khởi động để xả bóng xuống sân, trong lúc robot vẫn đứng yên.",why:"Chưa có bóng thì chưa làm được nhiệm vụ nào — hộp là điểm khởi đầu của cả hai luồng ghi điểm. Bóng rơi ở đâu quyết định robot nên chạy tuyến nào trước."},
+ robot:{name:"Robot",sub:"ThingBot · PS2 · gắp, đặt, cắm, leo",tag:"≤ 300 × 300 mm",color:"#7c3aed",cat:"Thí sinh — thiết bị thi đấu",icon:"robot",role:"ts",num:3,points:"Xuất phát ≤ 300 × 300 mm · cao ≤ 850 mm · tối đa 4 động cơ DC, 5 servo · qua đủ 24 mục kiểm tra",do:"Chế tạo robot đúng luật V4, qua đủ 24 mục kiểm tra, rồi điều khiển bằng tay cầm PS2 để gắp bóng, đặt mầm, cắm cờ và leo thang.",desc:"Robot do đội tự chế theo Luật V4: lúc xuất phát tối đa 300 × 300 mm, cao tối đa 850 mm (không tính lá cờ), khi thi đấu chỉ mở rộng một chiều tối đa 500 mm. Mỗi robot đúng 1 mạch ThingBot, 1 tay cầm PS2, 2 pin 18650 đặt trong khay pin và bắt buộc có công tắc nguồn. Thí sinh điều khiển robot bằng tay cầm PS2 trong suốt 3 phút thi đấu.",why:"Robot là “tay chân” của mọi nhiệm vụ: gắp bóng, đặt mầm, cắm cờ và leo thang đều do robot thực hiện — cơ cấu gắp và khả năng leo quyết định phần lớn điểm số của cả trận."},
+ cam:{name:"Bóng cam",sub:"Điểm cháy trong rừng",tag:"+5đ / bóng",color:"#ea580c",cat:"Thí sinh — nhiệm vụ",icon:"flame",role:"ts",num:4,points:"+5 điểm / bóng khi đưa về đúng Khu Chữa Cháy",do:"Gắp bóng cam trên sân và chở về Khu Chữa Cháy, thả cho bóng nằm gọn trong khu.",desc:"Bóng cam tượng trưng cho các điểm cháy trong rừng theo chủ đề Thanh Hoả. Robot gắp bóng cam và đưa về Khu Chữa Cháy để “dập lửa”.",why:"Là nhiệm vụ cơ bản: điểm không cao nhưng chắc chắn và làm được nhiều bóng — thường là việc robot làm ngay đầu trận để mở điểm."},
+ xanh:{name:"Bóng xanh",sub:"Mầm cây gieo lại sau cháy",tag:"5 – 10 – 15đ",color:"#65a30d",cat:"Thí sinh — nhiệm vụ",icon:"sprout",role:"ts",num:5,points:"Đặt lên rãnh núi: 5 – 10 – 15 điểm / bóng tùy rãnh",do:"Gắp bóng xanh và đặt lên rãnh của Ngọn Núi Xanh — ưu tiên rãnh cao và gieo đủ cả 3 rãnh.",desc:"Bóng xanh tượng trưng cho mầm cây gieo lại sau cháy rừng. Robot gắp bóng xanh và đặt lên các rãnh của Ngọn Núi Xanh.",why:"Cùng một quả bóng, đặt ở rãnh càng cao điểm càng lớn, gấp tới 3 lần — đây là nơi kỹ năng điều khiển và cơ cấu nâng của robot tạo ra chênh lệch điểm."},
+ chuachay:{name:"Khu Chữa Cháy",sub:"Đích đến của bóng cam",tag:"+5đ / bóng",color:"#dc2626",cat:"Thí sinh — đích ghi điểm",icon:"drop",role:"ts",num:6,points:"+5 điểm / bóng cam vào đúng khu",do:"Đưa bóng cam vào đúng khu vực này và kiểm tra bóng nằm hẳn bên trong, không lăn ra ngoài.",desc:"Khu vực đích dành riêng cho bóng cam. Mỗi bóng cam được robot đưa vào đúng khu vực này được tính 5 điểm vào tổng nhiệm vụ.",why:"Đích rõ ràng nên đây là nguồn điểm ổn định; đội nào luân chuyển bóng cam nhanh, ít rơi vãi sẽ tích được nhiều điểm nền trước khi chuyển sang nhiệm vụ khó."},
+ nui:{name:"Ngọn Núi Xanh",sub:"3 rãnh mầm · lỗ cắm cờ ở đỉnh",tag:"Rãnh 5 · 10 · 15đ",color:"#059669",cat:"Thí sinh — đích ghi điểm",icon:"mountain",role:"ts",num:7,points:"Rãnh 1: 5đ · Rãnh 2: 10đ · Rãnh 3: 15đ mỗi bóng",do:"Đặt mầm lên cả 3 rãnh, mỗi rãnh ít nhất 1 bóng, trước khi cắm cờ. Tuyệt đối không cho robot leo lên núi (lỗi P12).",desc:"Ngọn Núi Xanh có 3 rãnh để đặt mầm cây, điểm tăng theo chiều cao của rãnh. Trên đỉnh núi có lỗ để cắm lá cờ.",why:"Núi là “nút cổ chai” của điểm số: vừa cho điểm theo rãnh, vừa là điều kiện mở khóa điểm cờ gấp đôi — nên ưu tiên gieo đủ cả 3 rãnh trước khi cắm cờ."},
+ co:{name:"Lá cờ đỉnh núi",sub:"Cắm vào lỗ đỉnh núi, đứng vững",tag:"20đ → 40đ",color:"#db2777",cat:"Thí sinh — nhiệm vụ",icon:"flag",role:"ts",num:8,points:"20 điểm · tăng thành 40 điểm nếu cả 3 rãnh đều có ít nhất 1 mầm cây",do:"Cắm cờ vào lỗ trên đỉnh núi sau khi đã gieo đủ 3 rãnh, cắm chắc để cờ đứng vững đến hết trận.",desc:"Robot cắm lá cờ vào lỗ trên đỉnh Ngọn Núi Xanh và cờ phải đứng vững mới được tính điểm.",why:"Cờ là phần thưởng “ăn theo” nhiệm vụ gieo mầm: làm tốt bóng xanh trước thì cắm cờ lời gấp đôi — thứ tự làm nhiệm vụ quan trọng không kém kỹ năng điều khiển."},
+ thang:{name:"Thang Cứu Hỏa",sub:"Robot leo & treo mình cuối trận",tag:"×1,0 – ×1,8",color:"#d97706",cat:"Thí sinh — nhiệm vụ cuối trận",icon:"ladder",role:"ts",num:9,points:"Hệ số nhân ×1,0 đến tối đa ×1,8 cho toàn bộ điểm nhiệm vụ",do:"Chừa thời gian cuối trận để robot leo và treo mình trên thang — leo càng cao, hệ số nhân điểm càng lớn.",desc:"Cuối trận, robot leo và treo mình trên Thang Cứu Hỏa. Mức leo đạt được tạo thành hệ số nhân áp dụng cho toàn bộ điểm nhiệm vụ của trận.",why:"Đây là khối “khuếch đại” của cả sơ đồ: nó không tự sinh điểm mà nhân mọi điểm đã kiếm được. Tổng nhiệm vụ càng cao, leo thang càng đáng giá — nhưng phải chừa đủ thời gian cuối trận để leo."},
+ diem:{name:"Điểm trận",sub:"Điểm chung của cả 4 đội",tag:"Tổng × hệ số",color:"#ca8a04",cat:"Ban giám khảo — chấm điểm",icon:"trophy",role:"gk",num:10,points:"Điểm trận = Tổng điểm nhiệm vụ × Hệ số Leo Thang (tối đa ×1,8) · bóng sai vị trí −3đ/bóng · thẻ vàng −10đ/lỗi",do:"Đội không tự chấm — trọng tài tính và công bố. Việc của đội là làm đúng luật để điểm được công nhận hết.",desc:"Điểm trận do ban giám khảo chấm và công bố: cộng điểm chữa cháy, gieo mầm và cắm cờ thành tổng điểm nhiệm vụ, rồi nhân với hệ số Leo Thang. Bóng nằm sai vị trí quy định bị trừ 3 điểm mỗi bóng, mỗi thẻ vàng trừ 10 điểm. Điểm này là điểm chung của cả 4 đội trong trận.",why:"Mọi dây nối nhân quả trong sơ đồ đều chảy về khối này. Muốn điểm cao cần đồng thời ba việc: làm nhiều nhiệm vụ, tránh để bóng sai vị trí và phạm lỗi, và leo thang đạt hệ số cao."},
+ loi:{name:"Lỗi & phạt",sub:"Trọng tài bắt lỗi ngay trong trận",tag:"Thẻ vàng −10đ",color:"#b91c1c",cat:"Ban giám khảo — xử phạt",icon:"alert",role:"gk",num:0,points:"Thẻ vàng: −10 điểm / lỗi · Bóng nằm sai vị trí quy định: −3 điểm / bóng",do:"Tránh 4 lỗi: không leo lên núi (P12), thu tay robot khi ở gần rào (S02), không chặn robot đội bạn quá 5 giây (G15), không cán lên lá cờ (P10).",desc:"Trọng tài theo dõi cả trận và bắt lỗi ngay khi xảy ra: P12 robot leo lên Ngọn Núi Xanh, S02 tay robot vươn ra ngoài rào sân, G15 chặn robot đội bạn quá 5 giây, P10 cán lên lá cờ. Đội thi không tự trừ điểm của mình — trọng tài là người ghi lỗi và trừ vào Điểm trận.",why:"Hiểu rõ các lỗi này giúp đội tránh mất điểm oan: leo Thang Cứu Hỏa chứ không leo núi, thu tay robot khi ở gần rào, không chặn đường robot đội bạn, và cẩn thận đừng cán lên lá cờ."}
+};
+
+/* Hai bố cục: desktop chảy trái → phải trong 3 vùng; mobile chảy dọc, khối to, chữ to.
+   pos = [x, y, w, h] tâm khối. Mỗi dây có cổng ra / cổng vào riêng để không dây nào chồng dây nào. */
+var LAYOUTS={
+ desktop:{W:1400,H:720,
+  pos:{san:[238,72,190,76],tran:[140,298,190,100],hop:[428,304,200,84],robot:[437,620,216,100],xanh:[728,190,180,84],cam:[703,425,180,84],nui:[986,202,196,84],co:[952,392,196,84],chuachay:[959,621,196,84],thang:[722,575,196,84],diem:[1232,291,200,104],loi:[1257,602,200,88]},
+  zones:[
+   {x:14,y:12,w:1372,h:104,fill:"#eef2f7",stroke:"#cbd5e1",title:"SÂN CHUNG",tx:380,ty:52,tc:"#475569",fs:15.5,sub:"BTC chuẩn bị sân — cả 4 đội cùng thi đấu trên sân này · Nửa trái: Liên minh Đỏ · Nửa phải: Liên minh Xanh",sx:380,sy:80,sfs:12.5},
+   {x:14,y:132,w:268,h:568,fill:"#eff6ff",stroke:"#93c5fd",title:"BAN GIÁM KHẢO",tx:30,ty:168,tc:"#1d4ed8",fs:15.5,sub:"Trọng tài điều hành trận đấu",sx:30,sy:192,sfs:12.5},
+   {x:298,y:132,w:806,h:568,fill:"#fff7ed",stroke:"#fdba74",title:"THÍ SINH — ĐỘI THI LÀM",tx:316,ty:168,tc:"#c2410c",fs:15.5,sub:"Điều khiển robot làm nhiệm vụ để ghi điểm",sx:316,sy:192,sfs:12.5},
+   {x:1120,y:132,w:266,h:568,fill:"#eff6ff",stroke:"#93c5fd",title:"BAN GIÁM KHẢO",tx:1136,ty:168,tc:"#1d4ed8",fs:15.5,sub:"Chấm điểm & xử phạt",sx:1136,sy:192,sfs:12.5}],
+  notes:[["Trọng tài bấm giờ:",478,700],["10 giây khởi động + 3 phút",500,400],["thi đấu, ra hiệu bắt đầu",522,400],["và kết thúc trận.",544,400]]},
+ mobile:{W:600,H:1336,
+  pos:{san:[280,64,300,84],tran:[302,218,300,110],hop:[140,414,250,96],robot:[432,414,260,110],xanh:[140,562,230,96],cam:[420,578,230,96],nui:[140,758,230,96],thang:[420,758,230,96],co:[140,928,230,96],chuachay:[420,928,230,96],diem:[280,1146,340,110],loi:[280,1266,300,96]},
+  zones:[
+   {x:8,y:8,w:584,h:104,fill:"#eef2f7",stroke:"#cbd5e1",title:"SÂN CHUNG",tx:20,ty:36,tc:"#475569",fs:14,sub:"BTC chuẩn bị sẵn",sx:20,sy:58,sfs:11},
+   {x:8,y:126,w:584,h:168,fill:"#eff6ff",stroke:"#93c5fd",title:"BAN GIÁM KHẢO",tx:20,ty:156,tc:"#1d4ed8",fs:14,sub:"Trọng tài điều hành",sx:20,sy:178,sfs:11},
+   {x:8,y:308,w:584,h:726,fill:"#fff7ed",stroke:"#fdba74",title:"THÍ SINH",tx:20,ty:338,tc:"#c2410c",fs:14,sub:"Đội thi điều khiển robot làm nhiệm vụ",sx:20,sy:990,sfs:11},
+   {x:8,y:1050,w:584,h:270,fill:"#eff6ff",stroke:"#93c5fd",title:"BAN GIÁM KHẢO",tx:20,ty:1078,tc:"#1d4ed8",fs:14,sub:"Chấm điểm & xử phạt",sx:175,sy:1078,sfs:11}],
+  notes:[]}
+};
+/* Cổng phụ (trên/dưới) hiện thêm ở desktop cho các khối có dây đi qua đó */
+var DESKTOP_EXTRA_PORTS={hop:["b"],cam:["b","t"],co:["t"],xanh:["b"],diem:["t","b"]};
+
+/* kind: kiểu dây · drop/port/tport/sx/sy/tx/ey: cổng desktop · m: định tuyến mobile */
+var EDGES=[
+ {a:"san",b:"tran",kind:"frame",drop:true,label:"trên sân",m:{t:"v",eo:0,no:0},explain:"Trận đấu diễn ra trên sân vuông 2,4 × 2,4 m — nửa trái Liên minh Đỏ, nửa phải Liên minh Xanh."},
+ {a:"tran",b:"robot",kind:"frame",drop:true,label:"1 robot / đội",m:{t:"v",eo:60,no:0},explain:"Mỗi đội mang 1 robot vào trận; 4 robot cùng hoạt động trên sân trong 3 phút thi đấu."},
+ {a:"tran",b:"hop",kind:"frame",label:"mở màn 10s",m:{t:"v",eo:-60,no:0},explain:"Trận mở màn bằng 10 giây khởi động: robot đứng yên, Human Player của đội mở Hộp Phân Phối xả bóng."},
+ {a:"hop",b:"cam",kind:"flow",port:"bottom",sx:40,tport:"top",tx:-30,label:"xả bóng cam",m:{t:"v",eo:60,no:-70},explain:"Hộp Phân Phối xả bóng cam xuống sân — nguồn của nhiệm vụ dập điểm cháy."},
+ {a:"hop",b:"xanh",kind:"flow",label:"xả bóng xanh",m:{t:"v",eo:0,no:0},explain:"Hộp Phân Phối xả bóng xanh xuống sân — nguồn của nhiệm vụ gieo mầm cây."},
+ {a:"robot",b:"cam",kind:"support",sy:-15,ey:-10,label:"gắp & chở",m:{t:"v",eo:15,no:10},explain:"Robot gắp bóng cam trên sân và chở về Khu Chữa Cháy."},
+ {a:"robot",b:"xanh",kind:"support",port:"left",tport:"bottom",label:"gắp & đặt",m:{t:"laneB",eo:-85,no:50,y:648},explain:"Robot gắp bóng xanh và nâng đặt lên các rãnh của Ngọn Núi Xanh."},
+ {a:"cam",b:"chuachay",kind:"flow",port:"bottom",tport:"top",tx:-40,label:"+5đ / bóng",m:{t:"lane",side:"L",x:262},mLabOff:[-16,0],explain:"Bóng cam về đúng Khu Chữa Cháy được <b>+5 điểm/bóng</b> — nhiệm vụ dập điểm cháy."},
+ {a:"xanh",b:"nui",kind:"flow",label:"rãnh 5·10·15đ",m:{t:"v",eo:0,no:0},explain:"Bóng xanh đặt lên rãnh núi: <b>Rãnh 1 = 5đ, Rãnh 2 = 10đ, Rãnh 3 = 15đ</b> mỗi bóng."},
+ {a:"nui",b:"co",kind:"flow",drop:true,label:"3 rãnh → cờ ×2",m:{t:"v",eo:0,no:0},explain:"Khi cả 3 rãnh đều có ít nhất 1 mầm cây, điểm cắm cờ tăng từ <b>20 lên 40 điểm</b>."},
+ {a:"chuachay",b:"diem",kind:"flow",tport:"bottom",tx:-40,label:"cộng điểm",m:{t:"v",eo:0,no:110},explain:"Điểm chữa cháy cộng vào tổng điểm nhiệm vụ của trận."},
+ {a:"nui",b:"diem",kind:"flow",tport:"top",tx:-60,labOff:[0,26],label:"cộng điểm",m:{t:"laneTop",x:282,no:-55},mLabFrac:0.9,explain:"Điểm gieo mầm trên các rãnh cộng vào tổng điểm nhiệm vụ của trận."},
+ {a:"co",b:"diem",kind:"flow",port:"top",sx:60,ey:-2,label:"+20 / +40đ",m:{t:"v",eo:45,no:-95},explain:"Điểm cắm cờ (<b>20 hoặc 40 điểm</b>) cộng vào tổng điểm nhiệm vụ."},
+ {a:"robot",b:"thang",kind:"support",label:"leo cuối trận",m:{t:"lane",side:"R",x:582},explain:"Cuối trận, robot leo và treo mình trên Thang Cứu Hỏa."},
+ {a:"thang",b:"diem",kind:"mult",ey:50,label:"× 1,0 – 1,8",m:{t:"dropLane",eo:-98,x:302,no:50},explain:"Mức leo tạo <b>hệ số nhân ×1,0–×1,8</b> cho toàn bộ điểm nhiệm vụ — khối khuếch đại của cả sơ đồ."},
+ {a:"robot",b:"loi",kind:"penalty",label:"phạm lỗi",labOff:[-120,16],m:{t:"laneTopR",eo:105,x:568,no:70},mLabOff:[-48,0],customFn:function(A,B){var sx=A.x+30,sy=A.y+A.h/2+3,ey=B.y+B.h/2+3,ly=sy+8;return{d:"M"+sx+" "+sy+" C"+sx+" "+ly+", "+(A.x+90)+" "+ly+", "+(A.x+170)+" "+ly+" L"+(B.x-60)+" "+ly+" C"+(B.x-20)+" "+ly+", "+B.x+" "+ly+", "+B.x+" "+ey};},explain:"Trong lúc thi đấu, nếu robot phạm lỗi — leo lên núi (P12), vươn tay ra ngoài rào (S02), chặn robot đội bạn quá 5 giây (G15), cán lên lá cờ (P10) — trọng tài ghi lỗi ngay tại trận."},
+ {a:"loi",b:"diem",kind:"penalty",drop:true,label:"trừ điểm",m:{t:"vup",eo:20,no:20},explain:"Mỗi thẻ vàng <b>trừ 10 điểm</b>, mỗi bóng nằm sai vị trí <b>trừ 3 điểm</b>. Điểm phạt do trọng tài ghi và trừ vào Điểm trận chung."}
+];
+var RULE_ORDER=["san","tran","hop","robot","cam","xanh","chuachay","nui","co","thang","diem","loi"];
+
+/* Build flow */
+var SVGNS="http://www.w3.org/2000/svg";
+var world=document.getElementById("cc-world"),svg=document.getElementById("cc-wires"),viewport=document.getElementById("cc-viewport"),card=document.getElementById("cc-diagramCard");
+var sizer=document.getElementById("cc-sizer");
+var scrollMode=false;
+var detail=document.getElementById("cc-detail");
+var state={node:null,edge:null};
+var savedScrollY=null;
+var mode="desktop",LAY=LAYOUTS.desktop,nodeEls={};
+var reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function posObj(L,id){var p=L.pos[id];return{x:p[0],y:p[1],w:p[2],h:p[3]}}
+function applyPos(){Object.keys(NODES).forEach(function(id){var o=posObj(LAY,id);NODES[id].x=o.x;NODES[id].y=o.y;NODES[id].w=o.w;NODES[id].h=o.h})}
+
+/* Định tuyến desktop: mỗi dây ra/vào ở cổng riêng, so le nhau nên không chồng nhau */
+function wirePath(e,A,B){
+ if(e.customFn) return e.customFn(A,B);
+ if(e.drop){
+   var sx=A.x,ex=B.x,sy,ey;
+   if(A.y<B.y){ sy=A.y+A.h/2+3; ey=B.y-B.h/2-3; } else { sy=A.y-A.h/2-3; ey=B.y+B.h/2+3; }
+   var my=(sy+ey)/2;
+   return {d:"M"+sx+" "+sy+" C"+sx+" "+my+", "+ex+" "+my+", "+ex+" "+ey, drop:true};
+ }
+ var sx,sy,ex,ey,c1,c2;
+ if(e.port==="bottom"){sx=A.x+(e.sx||0); sy=A.y+A.h/2+3;}
+ else if(e.port==="top"){sx=A.x+(e.sx||0); sy=A.y-A.h/2-3;}
+ else if(e.port==="left"){sx=A.x-A.w/2-8; sy=A.y+(e.sy||0);}
+ else {sx=A.x+A.w/2+8; sy=A.y+(e.sy||0);}
+ if(e.tport==="top"){ex=B.x+(e.tx||0); ey=B.y-B.h/2-3;}
+ else if(e.tport==="bottom"){ex=B.x+(e.tx||0); ey=B.y+B.h/2+3;}
+ else {ex=B.x-B.w/2-10; ey=B.y+(e.ey||0);}
+ if(e.port==="bottom") c1=[sx,sy+70];
+ else if(e.port==="top") c1=[sx,sy-70];
+ else if(e.port==="left") c1=[sx-60,sy];
+ else c1=[sx+Math.max(46,Math.abs(ex-sx)*0.5),sy];
+ if(e.tport==="top") c2=[ex,ey-70];
+ else if(e.tport==="bottom") c2=[ex,ey+70];
+ else c2=[ex-Math.max(46,Math.abs(ex-sx)*0.5),ey];
+ return {d:"M"+sx+" "+sy+" C"+c1[0]+" "+c1[1]+", "+c2[0]+" "+c2[1]+", "+ex+" "+ey};
+}
+/* Định tuyến mobile: chảy dọc theo làn riêng */
+function mobilePath(e){
+ var A=NODES[e.a],B=NODES[e.b],m=e.m||{t:"v",eo:0,no:0};
+ if(m.t==="v"){var sx=A.x+(m.eo||0),sy=A.y+A.h/2+3,ex=B.x+(m.no||0),ey=B.y-B.h/2-3,my=(sy+ey)/2;return{d:"M"+sx+" "+sy+" C"+sx+" "+my+", "+ex+" "+my+", "+ex+" "+ey};}
+ if(m.t==="vup"){var sx2=A.x+(m.eo||0),sy2=A.y-A.h/2-3,ex2=B.x+(m.no||0),ey2=B.y+B.h/2+3,my2=(sy2+ey2)/2;return{d:"M"+sx2+" "+sy2+" C"+sx2+" "+my2+", "+ex2+" "+my2+", "+ex2+" "+ey2};}
+ if(m.t==="lane"){var sx3=A.x+(m.side==="L"?-(A.w/2+8):(A.w/2+8)),sy3=A.y,ex3=B.x+(m.side==="L"?-(B.w/2+10):(B.w/2+10)),ey3=B.y;return{d:"M"+sx3+" "+sy3+" C"+m.x+" "+sy3+", "+m.x+" "+ey3+", "+ex3+" "+ey3};}
+ if(m.t==="laneTop"){var sx4=A.x+A.w/2+8,sy4=A.y,ex4=B.x+(m.no||0),ey4=B.y-B.h/2-3;return{d:"M"+sx4+" "+sy4+" C"+m.x+" "+sy4+", "+m.x+" "+ey4+", "+ex4+" "+ey4};}
+ if(m.t==="dropLane"){var sx5=A.x+(m.eo||0),sy5=A.y+A.h/2+3,ex5=B.x+(m.no||0),ey5=B.y-B.h/2-3;return{d:"M"+sx5+" "+sy5+" C"+m.x+" "+(sy5+50)+", "+m.x+" "+ey5+", "+ex5+" "+ey5};}
+ if(m.t==="laneTopR"){var sx6=A.x+(m.eo||0),sy6=A.y+A.h/2+3,ex6=B.x+(m.no||0),ey6=B.y-B.h/2-3;return{d:"M"+sx6+" "+sy6+" C"+m.x+" "+(sy6+70)+", "+m.x+" "+(ey6-50)+", "+ex6+" "+ey6};}
+ if(m.t==="laneB"){var sx7=A.x+(m.eo||0),sy7=A.y+A.h/2+3,ex7=B.x+(m.no||0),ey7=B.y+B.h/2+3;return{d:"M"+sx7+" "+sy7+" C"+sx7+" "+m.y+", "+ex7+" "+m.y+", "+ex7+" "+ey7};}
+ return{d:""};
+}
+
+function drawZones(svgEl,L,withNotes){
+ L.zones.forEach(function(z){
+  var r=document.createElementNS(SVGNS,"rect");
+  r.setAttribute("x",z.x); r.setAttribute("y",z.y); r.setAttribute("width",z.w); r.setAttribute("height",z.h);
+  r.setAttribute("rx","14"); r.setAttribute("fill",z.fill); r.setAttribute("stroke",z.stroke); r.setAttribute("stroke-width","1.6");
+  svgEl.appendChild(r);
+  var t=document.createElementNS(SVGNS,"text");
+  t.setAttribute("x",z.tx); t.setAttribute("y",z.ty); t.setAttribute("fill",z.tc); t.setAttribute("font-size",z.fs||15.5); t.setAttribute("font-weight","800"); t.setAttribute("letter-spacing",".04em");
+  t.setAttribute("style","paint-order:stroke;stroke:"+z.fill+";stroke-width:5px;stroke-linejoin:round");
+  t.textContent=z.title; svgEl.appendChild(t);
+  if(z.sub){var s=document.createElementNS(SVGNS,"text");
+   s.setAttribute("x",z.sx); s.setAttribute("y",z.sy); s.setAttribute("fill","#5b6a8c"); s.setAttribute("font-size",z.sfs||12.5); s.setAttribute("font-weight","600");
+   s.setAttribute("style","paint-order:stroke;stroke:"+z.fill+";stroke-width:5px;stroke-linejoin:round");
+   s.textContent=z.sub; svgEl.appendChild(s);}
+ });
+ if(withNotes){L.notes.forEach(function(N){
+  var t=document.createElementNS(SVGNS,"text");
+  t.setAttribute("x",30); t.setAttribute("y",N[1]); t.setAttribute("fill","#64748b"); t.setAttribute("font-size","12.5"); t.setAttribute("font-weight",N[2]);
+  t.textContent=N[0]; svgEl.appendChild(t);
+ });}
+}
+
+/* Tính lại đường đi của một dây theo vị trí hiện tại của 2 khối ở hai đầu, rồi đặt nhãn của dây
+   vào vị trí trống thông minh: thử lần lượt nhiều điểm dọc theo dây và nhiều độ lệch ngang/dọc,
+   tránh mọi khối, tránh nhãn của các dây khác và tránh tràn ra ngoài khung — nên chữ không bị che.
+   Mỗi nhãn là một chip nền trắng đặc có viền, đặt vào khoảng trống an toàn nhất tìm được — nên chữ luôn đọc trọn vẹn. */
+var placedLabels=[];
+function rectsHit(r,o){return r.x1<o.x2&&r.x2>o.x1&&r.y1<o.y2&&r.y2>o.y1}
+function rectOverlap(r,o){var w=Math.min(r.x2,o.x2)-Math.max(r.x1,o.x1),h=Math.min(r.y2,o.y2)-Math.max(r.y1,o.y1);return (w>0&&h>0)?w*h:0}
+/* Chướng ngại mà nhãn phải tránh: mọi khối — nới rộng không đều để che cả huy hiệu số ở góc trái trên
+   và vòng ⓘ nhô ra ở góc phải trên của khối — cộng chữ tiêu đề / mô tả của các vùng và ghi chú trong vùng. */
+function labelObstacles(){
+ var inf=(mode==="mobile")?{l:15,t:44,r:21,b:7}:{l:15,t:26,r:18,b:8};
+ var obs=[];
+ Object.keys(NODES).forEach(function(id){var n=NODES[id];obs.push({x1:n.x-n.w/2-inf.l,y1:n.y-n.h/2-inf.t,x2:n.x+n.w/2+inf.r,y2:n.y+n.h/2+inf.b});});
+ LAY.zones.forEach(function(z){
+  var fs2=z.fs||15;
+  obs.push({x1:z.tx,y1:z.ty-fs2,x2:z.tx+z.title.length*fs2*0.60,y2:z.ty+5});
+  if(z.sub)obs.push({x1:z.sx,y1:z.sy-(z.sfs||12),x2:z.sx+z.sub.length*(z.sfs||12)*0.56,y2:z.sy+5});
+ });
+ if(mode==="desktop"){LAY.notes.forEach(function(N){obs.push({x1:30,y1:N[1]-13,x2:30+N[0].length*7.4,y2:N[1]+4});});}
+ placedLabels.forEach(function(r){obs.push(r);});
+ return obs;
+}
+function layoutEdge(e){
+ var cp=(mode==="mobile")?mobilePath(e):wirePath(e,NODES[e.a],NODES[e.b]);
+ e.el.setAttribute("d",cp.d); e.hit.setAttribute("d",cp.d);
+ if(!e.lab)return;
+ var len=0;
+ try{len=e.el.getTotalLength();}catch(err){}
+ if(!len)return;
+ var fs=(mode==="mobile")?15.5:12.5;
+ if(!e.tw){var tl=0; try{tl=e.labText.getComputedTextLength();}catch(err){} e.tw=Math.max(tl>0?tl:0,e.label.length*fs*0.72)+22; /* rong hon: tranh cat chu khi font he thong rong hon Be Vietnam Pro */}
+ var tw=e.tw, th=fs+11;
+ var frac=e.labFrac||0.5;
+ if(mode==="mobile"&&e.mLabFrac)frac=e.mLabFrac;
+ var loff=(mode==="mobile"&&e.mLabOff)?e.mLabOff:(e.labOff||[0,0]);
+ var obs=labelObstacles();
+ var frD=[0,0.12,-0.12,0.24,-0.24,0.38,-0.38];
+ var dxs=[0,24,-24,48,-48,76,-76,108,-108,144,-144,184,-184,228,-228];
+ var dys=[0,9,-9,17,-17,28,-28,42,-42,58,-58,76,-76,96,-96];
+ var cands=[];
+ frD.forEach(function(df){
+  var f=frac+df; if(f<0.02||f>0.98)return;
+  var p=null;
+  try{p=e.el.getPointAtLength(len*f);}catch(err){}
+  if(!p)return;
+  var bases=cp.drop?[[p.x+tw/2+8,p.y],[p.x-tw/2-8,p.y]]:[[p.x,p.y]];
+  bases.forEach(function(bs,bi){
+   dxs.forEach(function(dx){dys.forEach(function(dy){
+    cands.push({x:bs[0]+dx+loff[0],y:bs[1]+dy+loff[1],s:Math.abs(dx)+Math.abs(dy)+Math.abs(df)*260+(bi?tw:0)});
+   });});
+  });
+ });
+ cands.sort(function(a,b){return a.s-b.s});
+ var chosen=null,best=null,bestOv=Infinity;
+ var limit=Math.min(cands.length,2400);
+ for(var i=0;i<limit;i++){
+  var c=cands[i];
+  var r={x1:c.x-tw/2,y1:c.y-th/2,x2:c.x+tw/2,y2:c.y+th/2};
+  if(r.x1<2||r.y1<2||r.x2>LAY.W-2||r.y2>LAY.H-2)continue;
+  var ov=0;
+  for(var k=0;k<obs.length;k++){ov+=rectOverlap(r,obs[k]); if(ov>=bestOv)break;}
+  if(ov===0){chosen={x:c.x,y:c.y,r:r};break;}
+  if(ov<bestOv){bestOv=ov;best={x:c.x,y:c.y,r:r};}
+ }
+ if(!chosen)chosen=best;
+ if(!chosen)return;
+ e.lab.setAttribute("transform","translate("+chosen.x+" "+chosen.y+")");
+ e.labRect.setAttribute("x",-tw/2); e.labRect.setAttribute("y",-th/2);
+ e.labRect.setAttribute("width",tw); e.labRect.setAttribute("height",th);
+ placedLabels.push(chosen.r);
+}
+function refreshEdges(){placedLabels=[];EDGES.forEach(function(e){if(e.el&&e.hit)layoutEdge(e);});}
+
+function infoIcon(size){return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><path d="M12 11.4V16"/><circle cx="12" cy="7.7" r="0.6" fill="currentColor" stroke="none"/></svg>'}
+
+/* Kéo thả từng khối: giữ chuột / ngón tay lên khối và di chuyển — dây nối và nhãn tự đi theo.
+   Kéo thật (>6px) thì lần bấm thả ra không mở thẻ chi tiết; bấm nhẹ vẫn chọn khối như cũ. */
+var suppressClick=false;
+function makeDraggable(b,id,onTap){
+ var dn=null;
+ b.addEventListener("pointerdown",function(ev){
+  if(ev.button!==undefined&&ev.button!==0)return;
+  dn={pid:ev.pointerId,sx:ev.clientX,sy:ev.clientY,nx:NODES[id].x,ny:NODES[id].y,moved:false};
+  try{b.setPointerCapture(ev.pointerId)}catch(err){}
+ });
+ b.addEventListener("pointermove",function(ev){
+  if(!dn||ev.pointerId!==dn.pid)return;
+  var dxs=ev.clientX-dn.sx,dys=ev.clientY-dn.sy;
+  if(!dn.moved&&Math.hypot(dxs,dys)<9)return;
+  dn.moved=true; b.classList.add("dragging");
+  var n=NODES[id];
+  n.x=Math.max(n.w/2-14,Math.min(LAY.W-n.w/2+14,dn.nx+dxs/view.scale));
+  n.y=Math.max(n.h/2-14,Math.min(LAY.H-n.h/2+14,dn.ny+dys/view.scale));
+  b.style.left=n.x+"px"; b.style.top=n.y+"px";
+  refreshEdges();
+ });
+ function endDn(ev){
+  if(!dn||ev.pointerId!==dn.pid)return;
+  var wasMoved=dn.moved;
+  dn=null; b.classList.remove("dragging");
+  if(wasMoved){suppressClick=true;}
+  else if(onTap&&ev.type==="pointerup"){suppressClick=true; onTap();}
+ }
+ b.addEventListener("pointerup",endDn);
+ b.addEventListener("pointercancel",endDn);
+}
+
+function buildDiagram(){
+ scrollMode=(mode==="mobile");
+ viewport.classList.toggle("scrollmode",scrollMode);
+ LAY=LAYOUTS[mode]; applyPos();
+ world.style.width=LAY.W+"px"; world.style.height=LAY.H+"px";
+ world.classList.toggle("mobile",mode==="mobile");
+ svg.setAttribute("viewBox","0 0 "+LAY.W+" "+LAY.H);
+ svg.setAttribute("width",LAY.W); svg.setAttribute("height",LAY.H);
+ svg.innerHTML="";
+ var defs=document.createElementNS(SVGNS,"defs");
+ defs.innerHTML='<marker id="cc-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9aa7c4"/></marker><marker id="cc-arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker><marker id="cc-arrAmber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d97706"/></marker>';
+ svg.appendChild(defs);
+ drawZones(svg,LAY,mode==="desktop");
+ placedLabels=[];
+ EDGES.forEach(function(e,idx){
+  var g=document.createElementNS(SVGNS,"g");
+  var hit=document.createElementNS(SVGNS,"path"); hit.setAttribute("class","edge-hit");
+  var p=document.createElementNS(SVGNS,"path"); p.setAttribute("class","edge "+e.kind);
+  var cp=(mode==="mobile")?mobilePath(e):wirePath(e,NODES[e.a],NODES[e.b]);
+  hit.setAttribute("d",cp.d); p.setAttribute("d",cp.d);
+  p.setAttribute("marker-end","url(#cc-arr)");
+  hit.addEventListener("click",function(ev){ev.stopPropagation();keepScrollPos(function(){selectEdge(e)})});
+  g.appendChild(hit); g.appendChild(p); svg.appendChild(g);
+  e.el=p; e.hit=hit;
+  var labG=document.createElementNS(SVGNS,"g"); labG.setAttribute("class","edge-label");
+  var labRect=document.createElementNS(SVGNS,"rect"); labRect.setAttribute("rx","7");
+  var labText=document.createElementNS(SVGNS,"text");
+  labText.setAttribute("text-anchor","middle"); labText.setAttribute("font-size",mode==="mobile"?"15.5":"12.5");
+  labText.setAttribute("y",mode==="mobile"?"5.5":"4.5"); labText.setAttribute("pointer-events","none");
+  labText.textContent=e.label;
+  labG.appendChild(labRect); labG.appendChild(labText); svg.appendChild(labG);
+  e.lab=labG; e.labRect=labRect; e.labText=labText; e.tw=0;
+  layoutEdge(e);
+  var c=document.createElementNS(SVGNS,"circle"); c.setAttribute("r","4"); c.setAttribute("fill",NODES[e.b].color); c.setAttribute("class","flowdot"); c.setAttribute("stroke","#fff"); c.setAttribute("stroke-width","1.4");
+  svg.appendChild(c); e.dot=c; e.offset=idx/EDGES.length;
+ });
+ /* Chip nhãn luôn nằm trên cùng: vẽ lại sau mọi chấm tín hiệu để chấm chạy trên dây không bao giờ đè lên chữ */
+ EDGES.forEach(function(e){if(e.lab)svg.appendChild(e.lab);});
+ world.querySelectorAll(".node").forEach(function(n){n.remove()});
+ nodeEls={};
+ Object.keys(NODES).forEach(function(id){
+  var n=NODES[id]; var b=document.createElement("button"); b.type="button"; b.className="node";
+  b.style.left=n.x+"px"; b.style.top=n.y+"px"; b.style.width=n.w+"px"; b.style.setProperty("--c",n.color);
+  b.setAttribute("aria-label",n.name+" — bấm để làm sáng các dây liên kết của khối, kéo để dời vị trí khối; nút Chi tiết ở góc phải đưa tới phần giải thích");
+  var extra="";
+  if(mode==="desktop"&&DESKTOP_EXTRA_PORTS[id]){DESKTOP_EXTRA_PORTS[id].forEach(function(pp){extra+='<span class="port '+pp+' on"></span>';});}
+  else if(mode==="mobile"){extra='<span class="port t"></span><span class="port b"></span>';}
+  b.innerHTML=(n.num?'<span class="n-num">'+n.num+'</span>':"")+'<span class="n-info" role="button" title="Đi tới phần giải thích chi tiết của khối này: điểm số, cần làm gì, vì sao làm">'+infoIcon(mode==="mobile"?20:16)+'<span>Chi tiết</span></span><span class="port in"></span><span class="port out"></span>'+extra+'<span class="n-head"><span class="n-ico">'+iconSVG(n,16)+'</span><span class="n-name">'+n.name+'</span></span><span class="n-body"><span class="n-sub">'+n.sub+'</span>'+(n.tag?'<span class="n-tag">'+n.tag+'</span>':"")+'</span>';
+  b.addEventListener("mousedown",function(ev){ev.preventDefault()});
+  b.addEventListener("click",function(ev){ev.stopPropagation();if(suppressClick){suppressClick=false;return;}highlightNode(id)});
+  var infoEl=b.querySelector(".n-info");
+  infoEl.addEventListener("pointerdown",function(ev){ev.stopPropagation()});
+  infoEl.addEventListener("pointerup",function(ev){ev.stopPropagation();suppressClick=true;goToExplain(id)});
+  infoEl.addEventListener("click",function(ev){ev.stopPropagation();suppressClick=false;});
+  makeDraggable(b,id,function(){highlightNode(id)});
+  world.appendChild(b); nodeEls[id]=b;
+ });
+ applyHL();
+}
+
+/* Flow dots animation */
+function animate(t){
+ EDGES.forEach(function(e){
+   if(!e.el||!e.dot) return;
+   var len; try{len=e.el.getTotalLength();}catch(err){return;}
+   if(!len) return;
+   var prog=reduceMotion?0.5:(((t*0.00006)+e.offset)%1);
+   var pt=e.el.getPointAtLength(len*prog);
+   e.dot.setAttribute("cx",pt.x); e.dot.setAttribute("cy",pt.y);
+   var dim=e.el.classList.contains("dim"); e.dot.style.opacity=dim?0.08:0.9;
+ });
+ if(!reduceMotion) requestAnimationFrame(animate);
+}
+requestAnimationFrame(animate);
+
+/* Pan & zoom (kéo, cuộn chuột, nút +/−, chụm 2 ngón tay) */
+var view={scale:1,tx:0,ty:0};
+function applyView(){
+ if(scrollMode){
+  /* Mobile: thế giới chỉ phóng tỉ lệ, kích thước vùng cuộn = kích thước đã phóng — cuộn thật tới mọi khối.
+     Đệm thêm 42px phía trên để nút "Chi tiết" nhô lên của hàng khối đầu tiên không bị mép khung cắt mất. */
+  world.style.transform="scale("+view.scale+")";
+  world.style.top=(42*view.scale)+"px";
+  sizer.style.width=(LAY.W*view.scale)+"px"; sizer.style.height=((LAY.H+42)*view.scale)+"px";
+  if(typeof pinFieldMap==="function")pinFieldMap(); /* vị trí neo của bản đồ sân tính theo tỉ lệ — đổi tỉ lệ là tính lại */
+  return;
+ }
+ world.style.transform="translate("+view.tx+"px,"+view.ty+"px) scale("+view.scale+")";
+ world.style.top="0px";
+ sizer.style.width=LAY.W+"px"; sizer.style.height=LAY.H+"px";
+}
+function fitView(){
+ var w=viewport.clientWidth,h=viewport.clientHeight; if(!w) return;
+ if(mode==="mobile"){
+  /* Điện thoại: KHÔNG thu nhỏ cả sơ đồ cho vừa một khung nữa — giữ tỉ lệ đủ lớn để chữ tên khối
+     từ 12px trở lên trên màn hình, cuộn về đầu sơ đồ (khối 1), kéo để cuộn xem tiếp xuống dưới. */
+  var sm=Math.max(0.85,Math.min(1,w/(LAY.W+20)));
+  view.scale=sm; view.tx=0; view.ty=0;
+  applyView();
+  viewport.scrollLeft=0; viewport.scrollTop=0;
+  return;
+ }
+ var s=Math.min(w/(LAY.W+24),h/(LAY.H+24));
+ view.scale=s; view.tx=(w-LAY.W*s)/2; view.ty=(h-LAY.H*s)/2;
+ applyView();
+}
+function zoomAt(cx,cy,factor){
+ if(scrollMode){
+  var wx=(viewport.scrollLeft+cx)/view.scale, wy=(viewport.scrollTop+cy)/view.scale;
+  var nsm=Math.max(0.4,Math.min(2.6,view.scale*factor));
+  view.scale=nsm; applyView();
+  viewport.scrollLeft=wx*nsm-cx; viewport.scrollTop=wy*nsm-cy;
+  return;
+ }
+ var ns=Math.max(0.35,Math.min(2.6,view.scale*factor)); var k=ns/view.scale;
+ view.tx=cx-(cx-view.tx)*k; view.ty=cy-(cy-view.ty)*k; view.scale=ns; applyView();
+}
+document.getElementById("cc-zoomIn").addEventListener("click",function(){zoomAt(viewport.clientWidth/2,viewport.clientHeight/2,1.25)});
+document.getElementById("cc-zoomOut").addEventListener("click",function(){zoomAt(viewport.clientWidth/2,viewport.clientHeight/2,0.8)});
+document.getElementById("cc-resetBtn").addEventListener("click",function(){buildDiagram();fitView();resetView()});
+viewport.addEventListener("wheel",function(ev){if(ev.target.closest&&(ev.target.closest("#cc-detail")||ev.target.closest("#cc-fieldMap")))return;ev.preventDefault();var r=viewport.getBoundingClientRect();zoomAt(ev.clientX-r.left,ev.clientY-r.top,ev.deltaY<0?1.12:0.89)},{passive:false});
+var drag=null,ptrs={},pinch=null;
+viewport.addEventListener("pointerdown",function(ev){
+ if(scrollMode)return; /* mobile: để thao tác cuộn mặc định của trình duyệt làm việc */
+ if(ev.target.closest(".node"))return;
+ if(ev.target.closest&&ev.target.closest("#cc-detail"))return;
+ if(ev.target.closest&&ev.target.closest("#cc-fieldMap"))return;
+ ptrs[ev.pointerId]={x:ev.clientX,y:ev.clientY};
+ viewport.setPointerCapture(ev.pointerId);
+ var ids=Object.keys(ptrs);
+ if(ids.length===2){
+   var r=viewport.getBoundingClientRect();
+   var mx=(ptrs[ids[0]].x+ptrs[ids[1]].x)/2-r.left, my=(ptrs[ids[0]].y+ptrs[ids[1]].y)/2-r.top;
+   pinch={d:Math.hypot(ptrs[ids[0]].x-ptrs[ids[1]].x,ptrs[ids[0]].y-ptrs[ids[1]].y),s:view.scale,wx:(mx-view.tx)/view.scale,wy:(my-view.ty)/view.scale};
+   drag=null;
+ } else { drag={x:ev.clientX,y:ev.clientY,tx:view.tx,ty:view.ty}; }
+});
+viewport.addEventListener("pointermove",function(ev){
+ if(!ptrs[ev.pointerId])return;
+ ptrs[ev.pointerId]={x:ev.clientX,y:ev.clientY};
+ var ids=Object.keys(ptrs);
+ if(pinch&&ids.length===2){
+   var r=viewport.getBoundingClientRect();
+   var mx=(ptrs[ids[0]].x+ptrs[ids[1]].x)/2-r.left, my=(ptrs[ids[0]].y+ptrs[ids[1]].y)/2-r.top;
+   var d=Math.hypot(ptrs[ids[0]].x-ptrs[ids[1]].x,ptrs[ids[0]].y-ptrs[ids[1]].y);
+   if(pinch.d>0){ var ns=Math.max(0.35,Math.min(2.6,pinch.s*d/pinch.d)); view.scale=ns; view.tx=mx-pinch.wx*ns; view.ty=my-pinch.wy*ns; applyView(); }
+   return;
+ }
+ if(!drag)return; view.tx=drag.tx+(ev.clientX-drag.x); view.ty=drag.ty+(ev.clientY-drag.y); applyView();
+});
+function endPtr(ev){ delete ptrs[ev.pointerId]; if(Object.keys(ptrs).length<2)pinch=null; if(!Object.keys(ptrs).length)drag=null; }
+viewport.addEventListener("pointerup",endPtr); viewport.addEventListener("pointercancel",endPtr);
+viewport.addEventListener("click",function(ev){ if(ev.target===viewport||ev.target===world||ev.target===svg||ev.target===sizer) resetView() });
+document.getElementById("cc-fsBtn").addEventListener("click",function(){
+ if(document.fullscreenElement){document.exitFullscreen()} else if(card.requestFullscreen){card.requestFullscreen().then(function(){setTimeout(fitView,80)}).catch(function(){})}
+});
+document.addEventListener("fullscreenchange",function(){setTimeout(fitView,80)});
+
+/* Selection / highlight */
+function markerFor(cls){ if(cls==="cause"||cls==="sel")return "url(#cc-arrBlue)"; if(cls==="effect")return "url(#cc-arrAmber)"; return "url(#cc-arr)"; }
+function applyHL(){
+ EDGES.forEach(function(e){
+   if(!e.el)return;
+   e.el.classList.remove("cause","effect","sel","dim");
+   var cls=null;
+   if(state.edge) cls=(e===state.edge)?"sel":"dim";
+   else if(state.node){ if(e.b===state.node)cls="cause"; else if(e.a===state.node)cls="effect"; else cls="dim"; }
+   if(cls) e.el.classList.add(cls);
+   e.el.setAttribute("marker-end",markerFor(cls));
+   if(e.lab) e.lab.style.opacity=(cls==="dim")?0.12:1;
+   if(e.dot) e.dot.style.opacity=(cls==="dim")?0.08:0.9;
+ });
+ Object.keys(nodeEls).forEach(function(id){
+   var on=null;
+   if(state.edge) on=(id===state.edge.a||id===state.edge.b);
+   else if(state.node) on=(id===state.node)||EDGES.some(function(e){return (e.a===id&&e.b===state.node)||(e.b===id&&e.a===state.node)});
+   nodeEls[id].classList.toggle("dim",on===false);
+   nodeEls[id].classList.toggle("sel",state.node===id||(state.edge&&(id===state.edge.a||id===state.edge.b)));
+ });
+}
+function badge(n,size){return '<span class="d-badge" style="background:'+n.color+'">'+iconSVG(n,size)+'</span>'}
+function roleChip(n){var r=ROLES[n.role];return '<span class="d-role" style="background:'+r.bg+';color:'+r.fg+'">'+r.label+'</span>'}
+function linkRow(otherId,explain){var o=NODES[otherId];return '<button class="linkrow" type="button" data-target="'+otherId+'"><span class="nd"><i style="background:'+o.color+'"></i>'+o.name+'</span><span class="ex">'+explain+'</span></button>'}
+function keepScrollPos(fn){var x=window.scrollX,y=window.scrollY;fn();requestAnimationFrame(function(){if(window.scrollX!==x||window.scrollY!==y)window.scrollTo(x,y)});setTimeout(function(){if(window.scrollX!==x||window.scrollY!==y)window.scrollTo(x,y)},90)}
+/* Ghi lại vị trí cuộn lúc người dùng đang nhìn sơ đồ mà mở chi tiết, để nút "Quay lại sơ đồ" trở về đúng chỗ đó.
+   Chỉ ghi khi sơ đồ đang hiện trong khung nhìn — bấm chuyển khối ngay trong thẻ chi tiết thì giữ nguyên vị trí đã ghi. */
+function captureReturnPos(){var r=card.getBoundingClientRect();if(r.bottom>0&&r.top<window.innerHeight)savedScrollY=window.scrollY;}
+function backToDiagram(){
+ var y=savedScrollY;
+ resetView();
+ savedScrollY=null;
+ if(y===null)return;
+ requestAnimationFrame(function(){window.scrollTo(0,y)});
+ setTimeout(function(){if(Math.abs(window.scrollY-y)>2)window.scrollTo(0,y)},90);
+}
+function showDetail(){ detail.classList.add("open"); /* Không tự cuộn trang xuống thẻ chi tiết khi bấm khối/dây — thẻ hiện ngay dưới sơ đồ, người dùng tự cuộn khi muốn xem. */
+ if(scrollMode){ /* Mobile cuộn thật: thẻ bám theo mép trên vùng đang nhìn để không bị trôi khỏi tầm mắt */
+  detail.style.bottom="auto"; detail.style.top=(viewport.scrollTop+8)+"px";
+ }
+}
+function clearDetailPos(){ detail.style.top=""; detail.style.bottom=""; }
+/* Bấm vào khối: CHỈ làm sáng các dây liên kết của khối (nguyên nhân xanh dương, hệ quả cam)
+   và đóng thẻ chi tiết nếu đang mở — không đi đâu cả, trang đứng yên tại sơ đồ. */
+function highlightNode(id){
+ collapseField();
+ state={node:id,edge:null}; applyHL();
+ detail.classList.remove("open"); detail.innerHTML=""; clearDetailPos();
+}
+/* Chỉ khi bấm nút "Chi tiết" ở góc khối mới đi tới nơi giải thích:
+   cuộn xuống đúng mục luật của khối đó trong phần luật chi tiết và đánh dấu vị trí trên sơ đồ mini. */
+function goToExplain(id){
+ highlightNode(id);
+ setActiveRule(id);
+ var target=document.getElementById("cc-rule-"+id);
+ if(target) target.scrollIntoView({behavior:reduceMotion?"auto":"smooth",block:"center"});
+}
+function selectEdge(e){
+ collapseField();
+ captureReturnPos();
+ state={node:null,edge:e}; applyHL(); var A=NODES[e.a],B=NODES[e.b];
+ detail.innerHTML='<div class="d-head">'+badge(A,26)+'<div><div class="d-cat">LIÊN HỆ NHÂN QUẢ</div><h3>'+A.name+' → '+B.name+'</h3></div><button class="d-back" type="button">← Quay lại sơ đồ</button><button class="d-close" type="button" id="cc-dClose" aria-label="Đóng">✕</button></div>'
+  +'<div class="d-why"><b>Lý giải:</b> '+e.explain+'</div>'
+  +'<div class="cols"><div><div class="l-title cause">NGUYÊN NHÂN</div>'+linkRow(e.a,A.sub)+'</div><div><div class="l-title effect">HỆ QUẢ</div>'+linkRow(e.b,B.sub)+'</div></div>'
+  +'<button class="d-back d-back-bottom" type="button">← Quay lại sơ đồ</button>';
+ wireDetail(); showDetail();
+}
+function wireDetail(){var c=document.getElementById("cc-dClose"); if(c)c.addEventListener("click",resetView); detail.querySelectorAll(".d-back").forEach(function(b){b.addEventListener("click",backToDiagram)}); detail.querySelectorAll("[data-target]").forEach(function(b){b.addEventListener("click",function(){highlightNode(b.getAttribute("data-target"))})})}
+function resetView(){collapseField();state={node:null,edge:null};applyHL();detail.classList.remove("open");detail.innerHTML="";clearDetailPos()}
+
+/* === PHẦN LUẬT + SƠ ĐỒ MINI === */
+var mm=document.getElementById("cc-minimap");
+var mmNodes={},mmEdges=[],mmPulse=null,mmLabel=null,activeRule=null;
+function buildMinimap(){
+ var DL=LAYOUTS.desktop;
+ drawZones(mm,DL,false);
+ EDGES.forEach(function(e){
+  var p=document.createElementNS(SVGNS,"path");
+  var cp=wirePath(e,posObj(DL,e.a),posObj(DL,e.b));
+  p.setAttribute("d",cp.d); p.setAttribute("class","mm-edge");
+  mm.appendChild(p); mmEdges.push({el:p,a:e.a,b:e.b});
+ });
+ mmPulse=document.createElementNS(SVGNS,"circle");
+ mmPulse.setAttribute("class","mm-pulse"); mmPulse.setAttribute("r","34");
+ mm.appendChild(mmPulse);
+ Object.keys(NODES).forEach(function(id){
+  var n=NODES[id],o=posObj(DL,id);
+  var g=document.createElementNS(SVGNS,"g"); g.setAttribute("class","mm-node"); g.setAttribute("data-node",id);
+  var r=document.createElementNS(SVGNS,"rect");
+  r.setAttribute("x",o.x-o.w/2); r.setAttribute("y",o.y-o.h/2); r.setAttribute("width",o.w); r.setAttribute("height",o.h);
+  r.setAttribute("rx","12"); r.setAttribute("stroke",n.color);
+  g.appendChild(r);
+  var t=document.createElementNS(SVGNS,"text");
+  t.setAttribute("x",o.x); t.setAttribute("y",o.y+11); t.setAttribute("text-anchor","middle"); t.setAttribute("font-size","34");
+  t.textContent=n.num?n.num:(id==="loi"?"!":"S");
+  g.appendChild(t);
+  g.addEventListener("click",function(){
+   var target=document.getElementById("cc-rule-"+id);
+   if(target) target.scrollIntoView({behavior:reduceMotion?"auto":"smooth",block:"center"});
+   setActiveRule(id);
+  });
+  mm.appendChild(g); mmNodes[id]={g:g,o:o};
+ });
+ mmLabel=document.createElementNS(SVGNS,"text");
+ mmLabel.setAttribute("id","cc-mmLabel"); mmLabel.setAttribute("text-anchor","middle"); mmLabel.setAttribute("font-size","36");
+ mm.appendChild(mmLabel);
+}
+function setActiveRule(id){
+ if(!NODES[id])return;
+ activeRule=id;
+ var n=NODES[id],o=mmNodes[id].o,idx=RULE_ORDER.indexOf(id);
+ Object.keys(mmNodes).forEach(function(k){mmNodes[k].g.classList.toggle("mm-on",k===id); mmNodes[k].g.style.opacity=(k===id)?1:0.55;});
+ mmEdges.forEach(function(me){
+  var on=(me.a===id||me.b===id);
+  me.el.classList.toggle("mm-on",on);
+  me.el.setAttribute("stroke",on?n.color:"#c3cbdd");
+  me.el.style.opacity=on?1:0.55;
+ });
+ mmPulse.setAttribute("cx",o.x); mmPulse.setAttribute("cy",o.y); mmPulse.setAttribute("stroke",n.color);
+ var lx=Math.max(120,Math.min(1280,o.x)), ly=o.y-o.h/2-18;
+ if(ly<40) ly=o.y+o.h/2+42;
+ mmLabel.setAttribute("x",lx); mmLabel.setAttribute("y",ly); mmLabel.textContent=n.name;
+ document.getElementById("cc-mmCap").innerHTML='Bạn đang ở đây: <b style="color:'+n.color+'">'+n.name+'</b> — '+ROLES[n.role].label.toLowerCase();
+ document.getElementById("cc-mmCount").textContent="Mục "+(idx+1)+" / "+RULE_ORDER.length+" · "+n.cat;
+ document.getElementById("cc-mmProgFill").style.width=((idx+1)/RULE_ORDER.length*100)+"%";
+ document.getElementById("cc-rulesList").querySelectorAll(".rule-card").forEach(function(c){c.classList.toggle("active",c.getAttribute("data-node")===id);});
+}
+function buildRules(){
+ var list=document.getElementById("cc-rulesList");
+ RULE_ORDER.forEach(function(id,idx){
+  var n=NODES[id];
+  var step=n.num?("Bước "+n.num):(id==="loi"?"Xử phạt":"Khung sân");
+  var art=document.createElement("article");
+  art.className="rule-card"; art.id="cc-rule-"+id; art.setAttribute("data-node",id);
+  art.innerHTML='<div class="r-head"><span class="r-badge" style="background:'+n.color+'">'+iconSVG(n,24)+'</span><div><div class="r-cat">'+n.cat.toUpperCase()+'</div><h3>'+n.name+'</h3></div>'+roleChip(n)+'<span class="r-step">'+step+' · '+(idx+1)+'/'+RULE_ORDER.length+'</span></div>'
+   +(n.points?'<div class="r-points">'+n.points+'</div>':"")
+   +'<div class="r-do"><b>Cần làm gì:</b> '+n.do+'</div>'
+   +'<p class="r-desc">'+n.desc+'</p>'
+   +'<div class="r-why"><b>Vì sao làm vậy:</b> '+n.why+'</div>'
+   +'<button class="r-goto" type="button">Xem khối này trên sơ đồ lớn ↑</button>';
+  art.querySelector(".r-goto").addEventListener("click",function(ev){
+   ev.stopPropagation(); highlightNode(id);
+   card.scrollIntoView({behavior:reduceMotion?"auto":"smooth",block:"center"});
+   setTimeout(function(){savedScrollY=window.scrollY;},800);
+  });
+  art.addEventListener("click",function(){setActiveRule(id);});
+  list.appendChild(art);
+ });
+ if("IntersectionObserver" in window){
+  var io=new IntersectionObserver(function(entries){
+   entries.forEach(function(en){ if(en.isIntersecting) setActiveRule(en.target.getAttribute("data-node")); });
+  },{rootMargin:"-35% 0px -55% 0px"});
+  list.querySelectorAll(".rule-card").forEach(function(c){io.observe(c);});
+ }
+ setActiveRule(RULE_ORDER[0]);
+}
+
+/* Nút Giới thiệu: phần mở đầu mặc định ẩn, bấm mới mở */
+var introToggle=document.getElementById("cc-introToggle"),introPanel=document.getElementById("cc-introPanel");
+introToggle.addEventListener("click",function(){
+ var open=introPanel.hidden;
+ introPanel.hidden=!open;
+ introToggle.setAttribute("aria-expanded",open?"true":"false");
+ introToggle.textContent=open?"Ẩn giới thiệu":"Giới thiệu";
+});
+
+/* === BẢN ĐỒ SÂN Ở GÓC TRÊN PHẢI CỦA SƠ ĐỒ ===
+   Mặc định thu nhỏ thành bản đồ nhỏ nằm sát góc; bấm vào bản đồ (hoặc nút Phóng to) thì mở lớn kèm chú thích các khu vực;
+   hễ người dùng chọn một khối / một dây trên sơ đồ lớn thì bản đồ tự thu nhỏ lại
+   (collapseField được gọi trong highlightNode / selectEdge / resetView). */
+function fieldSVG(d){
+ function tx(x,y,s,size,fill,anchor,weight){return d?'<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+fill+'" font-weight="'+(weight||700)+'" text-anchor="'+(anchor||"middle")+'">'+s+'</text>':"";}
+ /* Vòng số chú thích: đúng kiểu huy hiệu số ở góc khối trên sơ đồ node (tròn đen, viền trắng, số trắng) —
+    số trên sân = số thứ tự của khối tương ứng trên sơ đồ */
+ function badge(x,y,n,r){r=r||10.5;var fs=r*1.05;return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#17203a" stroke="#ffffff" stroke-width="2.2"/><text x="'+x+'" y="'+(y+fs*0.36)+'" font-size="'+fs+'" fill="#ffffff" font-weight="800" text-anchor="middle">'+n+'</text>';}
+ /* Ngọn núi: 3 ô vuông lồng nhau hơi nghiêng, chấm đen ở tâm — đúng hình trong ảnh sân Lê gửi */
+ function mountain(cx,cy,label){
+  return '<g transform="rotate(-10 '+cx+' '+cy+')">'
+  +'<rect x="'+(cx-30)+'" y="'+(cy-30)+'" width="60" height="60" rx="7" fill="#c9eccb" stroke="#3d9950" stroke-width="2.5"/>'
+  +'<rect x="'+(cx-21)+'" y="'+(cy-21)+'" width="42" height="42" rx="5" fill="#97d89d" stroke="#3d9950" stroke-width="2"/>'
+  +'<rect x="'+(cx-12)+'" y="'+(cy-12)+'" width="24" height="24" rx="4" fill="#5cb96c" stroke="#2f7d3a" stroke-width="2"/>'
+  +'</g><circle cx="'+cx+'" cy="'+cy+'" r="4.5" fill="#17203a"/>'
+  + tx(cx-8,cy-44,label,13,"#1d6b34",null,800)
+  + badge(cx-31,cy-31,7,10);
+ }
+ var ink="#26314d";
+ return '<svg viewBox="0 0 400 424" role="img" aria-label="Bản đồ sân thi đấu nhìn từ trên xuống: Hộp Phân Phối ở giữa mép trên, hai Khu Chữa Cháy ở hai góc trên, Vùng Bảo Vệ hai bên, bốn ngọn núi A B C D giữa sân, Xuất Phát và Khu Tiếp Tế ở dưới, Khu Điều Khiển ở mép dưới cùng. Các vòng số trên sân là số thứ tự của khối tương ứng trên sơ đồ: 2 Hộp Phân Phối, 3 Robot ở ô Xuất Phát, 4 Bóng cam, 5 Bóng xanh, 6 Khu Chữa Cháy, 7 Ngọn núi, 8 Lá cờ đỉnh núi">'
+ +'<rect x="30" y="38" width="340" height="340" fill="#f7f4ec" stroke="#475569" stroke-width="3.5"/>'
+ /* Hộp Phân Phối: ô nhỏ nằm trên mép trên, giữa sân */
+ +'<rect x="144" y="12" width="112" height="27" fill="#ffffff" stroke="#64748b" stroke-width="2"/>'
+ + tx(200,30,"Hộp Phân Phối",12.5,ink)
+ + badge(142,13,2,10)
+ /* Khu Chữa Cháy: hai góc trên */
+ +'<rect x="30" y="38" width="88" height="88" fill="#fbd9a3" stroke="#d97706" stroke-width="2"/>'
+ +'<rect x="282" y="38" width="88" height="88" fill="#fbd9a3" stroke="#d97706" stroke-width="2"/>'
+ + tx(74,78,"Khu",13,ink)+tx(74,95,"Chữa Cháy",13,ink)
+ + tx(326,78,"Khu",13,ink)+tx(326,95,"Chữa Cháy",13,ink)
+ + badge(47,55,6,10.5)+badge(353,55,6,10.5)
+ /* Vùng Bảo Vệ: hai bên, dưới Khu Chữa Cháy */
+ +'<rect x="30" y="126" width="62" height="62" fill="#f6a9a9" stroke="#dc2626" stroke-width="2"/>'
+ +'<rect x="308" y="126" width="62" height="62" fill="#a9c3f6" stroke="#2563eb" stroke-width="2"/>'
+ + tx(61,152,"Vùng",11.5,ink)+tx(61,167,"Bảo Vệ",11.5,ink)
+ + tx(339,152,"Vùng",11.5,ink)+tx(339,167,"Bảo Vệ",11.5,ink)
+ /* Bóng cam (khối 4) và bóng xanh (khối 5): xả từ Hộp Phân Phối xuống giữa sân */
+ +'<circle cx="166" cy="86" r="10" fill="#fb923c" stroke="#c2410c" stroke-width="2"/>'
+ +'<circle cx="234" cy="86" r="10" fill="#a3e635" stroke="#4d7c0f" stroke-width="2"/>'
+ + badge(179,75,4,9)+badge(247,75,5,9)
+ /* Bốn ngọn núi */
+ + mountain(152,172,"Núi C")
+ + mountain(252,172,"Núi D")
+ + mountain(163,276,"Núi A")
+ + mountain(263,276,"Núi B")
+ /* Lá cờ (khối 8) cắm vào lỗ trên đỉnh núi — vòng số 8 đánh dấu ở Núi A */
+ + badge(181,257,8,9.5)
+ /* Hàng dưới: Khu Tiếp Tế — Xuất Phát Đỏ — Xuất Phát Xanh — Khu Tiếp Tế */
+ +'<rect x="30" y="316" width="62" height="62" fill="#fdecec" stroke="#dc2626" stroke-width="2"/>'
+ +'<rect x="308" y="316" width="62" height="62" fill="#e7eefc" stroke="#2563eb" stroke-width="2"/>'
+ + tx(61,342,"Khu",11.5,ink)+tx(61,357,"Tiếp Tế",11.5,ink)
+ + tx(339,342,"Khu",11.5,ink)+tx(339,357,"Tiếp Tế",11.5,ink)
+ +'<rect x="100" y="330" width="100" height="48" fill="#fdecec" stroke="#dc2626" stroke-width="2"/>'
+ +'<rect x="200" y="330" width="100" height="48" fill="#e7eefc" stroke="#2563eb" stroke-width="2"/>'
+ + tx(150,359,"Xuất Phát Đỏ",12,"#b91c1c")
+ + tx(250,359,"Xuất Phát Xanh",12,"#1d4ed8")
+ /* Robot (khối 3) đứng ở ô Xuất Phát khi bắt đầu trận */
+ + badge(100,330,3,10)+badge(300,330,3,10)
+ /* Khu Điều Khiển: dải xám dưới sân */
+ +'<rect x="30" y="386" width="340" height="30" rx="4" fill="#4b5563"/>'
+ + (d?'<text x="200" y="406" font-size="12.5" fill="#ffffff" font-weight="700" text-anchor="middle">Khu Điều Khiển — các bạn đứng lái ở đây</text>':"")
+ +'</svg>';
+}
+var fieldMap=document.getElementById("cc-fieldMap"),fmBody=document.getElementById("cc-fmBody"),fmToggle=document.getElementById("cc-fmToggle"),fmOpen=false;
+function pinFieldMap(){
+ if(scrollMode){
+  if(fmOpen){
+   /* Điện thoại, đang phóng to (người dùng chủ động mở): ghim vào góc trên phải của phần đang nhìn,
+      kéo lên sát mép trên để xem được nhiều nhất. */
+   fieldMap.style.top=(viewport.scrollTop+8)+"px";
+   fieldMap.style.left=(viewport.scrollLeft+viewport.clientWidth-fieldMap.offsetWidth-10)+"px";
+  }else{
+   /* Điện thoại, đang thu nhỏ: NEO CỐ ĐỊNH trong tọa độ sơ đồ, ở khoảng trống phía phải khối Sân đấu
+      trong dải Sân chung (dải chạy tới x=592, khối Sân đấu chỉ tới x=430, tiêu đề vùng nằm bên trái) —
+      bản đồ cuộn cùng sơ đồ như một phần của sơ đồ, không trôi theo góc nhìn,
+      nên không bao giờ đè lên khối hay dòng chữ nào. Cộng 42 vì thế giới bị đẩy xuống 42px trong khung cuộn. */
+   fieldMap.style.top=((42+14)*view.scale)+"px";
+   fieldMap.style.left=((LAY.W-8)*view.scale-fieldMap.offsetWidth)+"px";
+  }
+  fieldMap.style.right="auto";
+ }else{
+  fieldMap.style.top=""; fieldMap.style.left=""; fieldMap.style.right="";
+ }
+}
+function renderField(){
+ document.getElementById("cc-fmSvg").innerHTML=fieldSVG(fmOpen);
+ fieldMap.classList.toggle("open",fmOpen);
+ fmToggle.textContent=fmOpen?"Thu nhỏ":"Phóng to ⤢";
+ fmToggle.setAttribute("aria-expanded",fmOpen?"true":"false");
+ fmBody.setAttribute("aria-label",fmOpen?"Bản đồ sân thi đấu đang phóng to":"Phóng to bản đồ sân thi đấu");
+ pinFieldMap();
+ if(scrollMode)setTimeout(pinFieldMap,330);
+}
+function expandField(){if(!fmOpen){fmOpen=true;renderField();}}
+function collapseField(){if(fmOpen){fmOpen=false;renderField();}}
+fmToggle.addEventListener("click",function(ev){ev.stopPropagation();if(fmOpen)collapseField();else expandField();});
+fmBody.addEventListener("click",function(ev){ev.stopPropagation();if(!fmOpen)expandField();});
+fmBody.addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();if(fmOpen)collapseField();else expandField();}});
+fieldMap.addEventListener("pointerdown",function(ev){ev.stopPropagation();});
+fieldMap.addEventListener("click",function(ev){ev.stopPropagation();});
+viewport.addEventListener("scroll",function(){pinFieldMap();});
+renderField();
+setTimeout(pinFieldMap,150);
+
+/* Khởi tạo + đổi bố cục khi xoay màn hình / đổi kích thước */
+function detectMode(){ return (viewport.clientWidth&&viewport.clientWidth<760)?"mobile":"desktop"; }
+/* Lazy-init: chi chay khi nhanh 8 duoc mo lan dau (panel dang an thi clientWidth=0, khong do duoc).
+   Web chinh goi window.__ccInit() trong handler chuyen subtab. */
+window.__ccInit=function(){
+ if(window.__ccInitDone){fitView();return;}
+ window.__ccInitDone=true;
+ mode=detectMode();
+ buildDiagram();
+ fitView(); setTimeout(fitView,60);
+ if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){refreshEdges();});}
+ buildMinimap();
+ buildRules();
+};
+var rto=null;
+window.addEventListener("resize",function(){
+ if(!window.__ccInitDone)return;
+ clearTimeout(rto);
+ rto=setTimeout(function(){
+  var m=detectMode();
+  if(m!==mode){ mode=m; buildDiagram(); fitView(); }
+  pinFieldMap();
+ },160);
+});
+
+</script>
+      </section>
     </main>
 
     <!-- ==================== GIAO DIỆN PHỤ: CÔNG VĂN ==================== -->
@@ -2060,6 +3077,7 @@
           parent.querySelectorAll(':scope > section.panel').forEach(sec => {
             sec.classList.toggle('active', sec.id === id);
           });
+          if (id === 'cach-choi' && typeof window.__ccInit === 'function') window.__ccInit();
         });
       });
     });
@@ -3261,7 +4279,7 @@
     });
 
     // ==================== 13. NEURAL MINDMAP HUB & SMART STICKY NAVIGATOR ====================
-    const TAB_ORDER = ['beginner-arena', 'app-tifa', 'rules-v4', 'missions', 'workshop-guide', 'bot-mau', 'pro-tips', 'drone-sim'];
+    const TAB_ORDER = ['beginner-arena', 'app-tifa', 'rules-v4', 'missions', 'workshop-guide', 'bot-mau', 'cach-choi', 'pro-tips', 'drone-sim'];
     const visitedNodes = new Set(['app-tifa']);
     const neuralHub = document.getElementById('neuralHub');
     const neuralCanvas = document.getElementById('neuralCanvas');
@@ -3379,8 +4397,8 @@
       if (typeof syncLeftTree === 'function') syncLeftTree(subId);
       const navProgressBadge = document.getElementById('navProgressBadge');
       if (navProgressBadge) {
-        navProgressBadge.textContent = `${visitedNodes.size}/8`;
-        navProgressBadge.title = `Đã xem ${visitedNodes.size}/8 nhánh`;
+        navProgressBadge.textContent = `${visitedNodes.size}/9`;
+        navProgressBadge.title = `Đã xem ${visitedNodes.size}/9 nhánh`;
       }
 
       document.querySelectorAll('.neural-node').forEach(n => {
@@ -3390,7 +4408,7 @@
         if (isMatch && n.dataset.desc) neuralPreviewText.textContent = n.dataset.desc;
         if (visitedNodes.has(nid)) n.classList.add('visited');
       });
-      neuralProgressText.textContent = `Đã khám phá: ${visitedNodes.size}/8 nhánh`;
+      neuralProgressText.textContent = `Đã khám phá: ${visitedNodes.size}/9 nhánh`;
       highlightWiresFor(subId);
 
       const panel = document.getElementById(subId);
@@ -3543,7 +4561,8 @@
       'drone-sim': 'droneDetailCard',
       'pro-tips': 'proTipsDetailCard',
       'workshop-guide': 'wsLessonCard',
-      'bot-mau': 'botMauCard'
+      'bot-mau': 'botMauCard',
+      'cach-choi': 'cachChoiCard'
     };
 
     function scrollToTargetBelowNav(targetEl) {
