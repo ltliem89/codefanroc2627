@@ -1,5 +1,3 @@
-# Báo cáo hướng dẫn chơi TiFa FANROC
+# Báo cáo hướng dẫn chơi TiFa FANROC — V2
 
-Web báo cáo trình chiếu hướng dẫn học sinh chơi TiFa FANROC, FPT Hậu Giang. Nền trắng, mạng lưới luật chơi tích hợp từ slide 2.
-
-Mở `index.html` để xem.
+Bản V2 31 slide tích hợp thực chiến 592/753, giải mã +3 gỡ khoản −3. Ảnh tách trong `assets/` để tránh giới hạn kích thước push; nội dung/hiển thị giữ nguyên bản export. Live: https://codefanroc2627.vercel.app/tifa-huong-dan/
